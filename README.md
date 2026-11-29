@@ -5,6 +5,8 @@ Site vitrine de DMC Technologies (France · Centrafrique · Côte d'Ivoire), pub
 - `index.html` : page d'accueil (solutions, références, implantations, devis)
 - `social-networks/` : écosystème digital interactif (communautés WhatsApp et réseaux sociaux)
 - `aide/` : centre d'aide (charte des communautés, FAQ, sécurité, signalement)
+- `ressources/` : livre blanc et kits logos à télécharger
+- `telechargements/` : fichiers proposés en téléchargement (déposer ici le PDF du livre blanc)
 - `assets/` : logo DMC, favicon et logos des partenaires
 
 Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de build.
