@@ -212,6 +212,8 @@ function render(){
   panel.innerHTML = h + '</div>';
 }
 var first = true;
+var hs=(location.hash||'').slice(1); if(hs==='centrafrique') hs='rca';
+if(data.some(function(d){return d.id===hs;})){ sel=hs; window.addEventListener('load',function(){ var r=document.getElementById('panel')||document.getElementById('reseau'); setTimeout(function(){ (window.innerWidth<900?r:document.getElementById('reseau')).scrollIntoView({block:'start'}); },550); }); }
 document.getElementById('hub').addEventListener('click', function(){ sel = null; render(); });
 render();
 })();

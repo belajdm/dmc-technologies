@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soutenir NG Environnement</title>
+<meta name="description" content="Soutenez les actions de NG Environnement sur le terrain : environnement, éducation, inclusion numérique et solidarité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, dignified appeal; the gift form is the working thing
+   IDEA a field report pinned beside a donation slip
+   PICTURE the association's own photos: a mosaic beside the form, then a strip
+   COLOUR deep forest green field, white ground, logo lime accent, laterite ochre detail
+   TYPE Archivo 800 + Source Sans 3
+   LAYOUT laptop: form column left, photo mosaic right; phone: title, photo, form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1711);--ink:light-dark(#14231a,#e9f0ea);--soft:light-dark(#4d5e53,#a9b8ad);--green:light-dark(#17402a,#123321);--on:#f3f7f1;--leaf:light-dark(#2f7d38,#7cc06f);--lime:#a6c832;--earth:light-dark(#b45f24,#e0995f);--card:light-dark(#ffffff,#16241b);--line:light-dark(#dbe3dc,#2a3a2f);--tint:light-dark(#f1f6ee,#132017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--green);color:var(--on)}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px Archivo,sans-serif;margin-bottom:clamp(20px,3vw,40px)}
+.brand svg{width:34px;height:34px;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.lead{font-size:18px;max-width:34em;margin:14px 0 24px;color:color-mix(in srgb,var(--on) 86%,transparent)}
+.slip{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:12px;padding:4px;gap:4px}
+.seg button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.amt{font:800 22px Archivo,sans-serif;min-height:64px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.amt small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--soft)}
+.amt[aria-pressed=true]{border-color:var(--leaf);background:var(--tint)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.note{font-size:15px;color:var(--soft);margin:10px 0 0;min-height:3em}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:56px;border-radius:12px;background:var(--leaf);color:#fff;font:800 19px Archivo,sans-serif;text-decoration:none;transition:transform .15s}
+:root[data-theme=dark] .go{color:#0e1711}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{color:#0e1711}}
+.go:hover{transform:translateY(-1px)}
+.go svg{width:18px;height:18px}
+.safe{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px;color:var(--soft)}
+.safe span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.safe svg{width:15px;height:15px;color:var(--leaf)}
+.mosaic{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:1fr 1fr;gap:12px;min-height:520px}
+.mosaic figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#0b2416}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:14px;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 clamp(240px,30vw,340px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.strip figcaption{font-size:15px;color:var(--soft);margin-top:8px;line-height:1.35}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:22px}
+.axe{background:var(--tint);border-radius:14px;padding:18px}
+.axe h3{font-size:19px;margin-bottom:6px;font-weight:600}
+.axe p{margin:0;font-size:16px;color:var(--soft)}
+.axe svg{width:30px;height:30px;color:var(--earth);margin-bottom:10px}
+.close{background:var(--green);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.close p{margin:8px 0 0;color:color-mix(in srgb,var(--on) 82%,transparent)}
+.close .go{margin:0;padding:0 28px;background:var(--lime);color:#14231a}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.mosaic{order:-1;min-height:0;height:300px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.intro{order:-2}}
+@media(max-width:600px){.mosaic{height:240px}.mosaic figcaption{display:none}.close{grid-template-columns:minmax(0,1fr)}.amt{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.go{transition:none}.strip{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top" style="padding-bottom:clamp(32px,5vw,72px)">
+ <div class="wrap">
+  <div class="brand">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 30C13 26 9 18 12 8c6 4 9 11 8 22z" fill="#5fae3c"/><path d="M20 30c7-4 11-12 8-22-6 4-9 11-8 22z" fill="#a6c832"/><path d="M20 30c-2-7 0-15 0-22 3 6 3 14 0 22z" fill="#f2c230"/><path d="M5 26c6 7 24 7 30 0-4 8-26 8-30 0z" fill="#f3f7f1"/></svg>
+   NG Environnement
+  </div>
+  <div class="hero">
+   <div class="intro">
+    <h1>Soutenez nos actions sur le terrain</h1>
+    <p class="lead">Environnement, éducation, inclusion numérique et solidarité, en France et en Afrique centrale. Chaque don finance des actions concrètes, menées avec les habitants.</p>
+    <div class="slip" role="group" aria-labelledby="slipTitle">
+     <h2 id="slipTitle" style="font-size:20px;font-weight:600;margin-bottom:12px">Je fais un don</h2>
+     <div class="seg">
+      <button type="button" id="tMonth" aria-pressed="true">Chaque mois</button>
+      <button type="button" id="tOnce" aria-pressed="false">Une fois</button>
+     </div>
+     <div class="amts" id="amts"></div>
+     <p class="note" id="note"></p>
+     <a class="go" id="go" href="#" target="_blank" rel="noopener"><span id="goTxt">Donner</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+     <div class="safe">
+      <span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1 2 3.5v4C2 11 4.6 14 8 15c3.4-1 6-4 6-7.5v-4z"/></svg>Paiement sécurisé par Stripe</span>
+      <span>Carte bancaire, Apple Pay, Google Pay</span>
+     </div>
+    </div>
+   </div>
+   <div class="mosaic">
+    <figure><img src="photos/photo-1.jpg" alt="Un piroguier sur le fleuve au coucher du soleil"><figcaption>Sur le fleuve, au coucher du soleil</figcaption></figure>
+    <figure><img src="photos/photo-2.jpg" alt="Un bénévole creuse la terre avec une houe"><figcaption>Préparation du terrain</figcaption></figure>
+    <figure><img src="photos/photo-3.jpg" alt="Trois agentes de santé souriantes devant un centre"><figcaption>Avec les équipes de santé</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2>Sur le terrain</h2>
+   <div class="nav"><button type="button" id="prev" aria-label="Photo précédente">‹</button><button type="button" id="next" aria-label="Photo suivante">›</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Galerie de photos">
+   <figure><img src="photos/photo-4.jpg" alt="Bénévoles en gilets derrière une banderole de la Journée mondiale du nettoyage" loading="lazy"><figcaption>Journée mondiale du nettoyage, École Koudoukou, 20 septembre 2025</figcaption></figure>
+   <figure><img src="photos/photo-5.jpg" alt="Un peintre trace les lettres Nouvelle Gestion Environnement sur un mur" loading="lazy"><figcaption>Peinture de notre nom sur le mur du local</figcaption></figure>
+   <figure><img src="photos/photo-6.jpg" alt="Un camion benne décharge du sable sur un terrain" loading="lazy"><figcaption>Livraison de sable pour le chantier</figcaption></figure>
+   <figure><img src="photos/photo-7.jpg" alt="Un groupe de jeunes devant une statue" loading="lazy"><figcaption>Rencontre avec les jeunes du quartier</figcaption></figure>
+   <figure><img src="photos/photo-8.jpg" alt="Un ancien souriant en tenue traditionnelle" loading="lazy"><figcaption>Un habitant du village</figcaption></figure>
+   <figure><img src="photos/photo-9.jpg" alt="Troupeau de moutons et de bœufs dans un champ verdoyant" loading="lazy"><figcaption>Les terres autour du projet</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Ce que votre don rend possible</h2>
+  <div class="axes">
+   <div class="axe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21c-5-3-8-8-6-15 5 2 7 7 6 15zM12 21c5-3 8-8 6-15-5 2-7 7-6 15z"/></svg><h3>Environnement</h3><p>Nettoyages collectifs, gestion des déchets et sensibilisation.</p></div>
+   <div class="axe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5"/></svg><h3>Éducation</h3><p>Formation et accompagnement des jeunes.</p></div>
+   <div class="axe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Inclusion numérique</h3><p>Accès aux outils et aux compétences numériques.</p></div>
+   <div class="axe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><h3>Solidarité</h3><p>Soutien direct aux familles et aux communautés.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band close">
+ <div class="wrap" style="display:contents">
+  <div><h2>Merci pour votre soutien</h2><p>Votre soutien mensuel peut être arrêté à tout moment, sur simple demande.</p></div>
+  <a class="go" href="#top" id="back">Je donne</a>
+ </div>
+</section>
+<footer>NG Environnement, association loi 1901 · Page réalisée par <a href="../" style="color:inherit">DMC Technologies</a></footer>
+
+<script>
+{
+const LINKS={
+ once:"https://donate.stripe.com/8x2fZg0EfaOddqEdMT3gk01",
+ month:[
+  {v:15,url:"https://buy.stripe.com/14A4gycmX7C172gfV13gk03",hint:"Un soutien régulier qui nous permet de planifier nos actions."},
+  {v:30,url:"https://buy.stripe.com/6oU00iaeP8G50DSbEL3gk04",hint:"Le choix le plus courant : une aide qui compte, chaque mois."},
+  {v:50,url:"https://buy.stripe.com/5kQ8wOfz9aOd1HW24b3gk05",hint:"Un engagement fort aux côtés de nos équipes."}
+ ]
+};
+let mode="month",pick=1;
+const $=id=>document.getElementById(id);
+const amts=$("amts"),note=$("note"),go=$("go"),goTxt=$("goTxt");
+function render(){
+ $("tMonth").setAttribute("aria-pressed",mode==="month");
+ $("tOnce").setAttribute("aria-pressed",mode==="once");
+ if(mode==="month"){
+  amts.style.display="";
+  amts.innerHTML=LINKS.month.map((a,i)=>`<button type="button" class="amt" data-i="${i}" aria-pressed="${i===pick}">${a.v} €<small>par mois</small></button>`).join("");
+  const a=LINKS.month[pick];
+  note.textContent=a.hint;
+  go.href=a.url;
+  goTxt.textContent=`Donner ${a.v} € par mois`;
+ }else{
+  amts.style.display="none";
+  note.textContent="Vous choisissez librement le montant à l'étape suivante, sur la page de paiement sécurisée.";
+  go.href=LINKS.once;
+  goTxt.textContent="Faire un don";
+ }
+}
+amts.addEventListener("click",e=>{const b=e.target.closest(".amt");if(!b)return;pick=+b.dataset.i;render()});
+$("tMonth").addEventListener("click",()=>{mode="month";render()});
+$("tOnce").addEventListener("click",()=>{mode="once";render()});
+$("back").addEventListener("click",e=>{e.preventDefault();document.querySelector(".slip").scrollIntoView({behavior:"smooth",block:"center"})});
+const strip=$("strip");
+const step=d=>{const f=strip.querySelector("figure");const w=f?f.getBoundingClientRect().width+14:300;strip.scrollBy({left:d*w,behavior:"smooth"})};
+$("prev").addEventListener("click",()=>step(-1));
+$("next").addEventListener("click",()=>step(1));
+strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+render();
+}
+</script>
+</body>
+</html>
