@@ -20,6 +20,7 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.track{animation:none !important;flex-wrap:wrap;justify-content:center;width:auto !important}}
 .nav-mob{display:none}.nav-mob summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:#0b1a20}.nav-mob summary::-webkit-details-marker{display:none}header{position:relative}
 @media (max-width:760px){.nav-desk{display:none !important}.nav-mob{display:block}.site section{text-align:center}.site section div[style*="flex-wrap: wrap"]{justify-content:center !important}.site section svg{align-self:center}.site ul,.site ol,.site form,.site details,.site .ans,.site aside,.site .net{text-align:left}.site aside svg,.site .net svg{align-self:auto}}
+.flip{perspective:1200px;cursor:pointer;border-radius:24px}.flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}.back{transform:rotateY(180deg);min-height:220px}@media (hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}}.flip.on .flip-in{transform:rotateY(180deg)}.flip:focus-visible{outline:2px solid #0a6fb0;outline-offset:4px}@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
 </style>
 </head>
 <body>
@@ -144,53 +145,93 @@ p{margin:0}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Conseil &amp; transformation digitale : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Conseil &amp; transformation digitale</h3>
 <p style="color: #465b63">Audit de l'existant, feuille de route, digitalisation des processus et de la gestion documentaire.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/conseil.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Conseil &amp; transformation digitale</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Création web &amp; e-commerce : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Création web &amp; e-commerce</h3>
 <p style="color: #465b63">Sites vitrines, boutiques en ligne, applications web, logos et vidéos pour votre image de marque.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/creation-web.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Création web &amp; e-commerce</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Gestion &amp; suivi des SI : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Gestion &amp; suivi des SI</h3>
 <p style="color: #465b63">Infogérance, parc informatique, réseaux, Microsoft 365, dépannage et support de vos équipes.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/gestion-si.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Gestion &amp; suivi des SI</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Cybersécurité : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b00000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Cybersécurité</h3>
 <p style="color: #465b63">Audit de sécurité, sécurisation des accès et des données, conformité RGPD, sensibilisation des équipes.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/cybersecurite.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Cybersécurité</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="IA &amp; automatisation : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">IA &amp; automatisation</h3>
 <p style="color: #465b63">Assistants, automatisation des tâches répétitives, objets connectés : gagnez du temps au quotidien.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/ia.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">IA &amp; automatisation</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Blockchain &amp; tokenisation : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b00000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14M14 17.5h-4a3 3 0 0 1-3-3V10"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Blockchain &amp; tokenisation</h3>
 <p style="color: #465b63">Traçabilité, preuve de contribution, représentation d'actifs réels par des jetons numériques.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/blockchain.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Blockchain &amp; tokenisation</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Formation vers l'autonomie : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M9 19v-6h6v6"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Formation vers l'autonomie</h3>
 <p style="color: #465b63">IA, Web3, bureautique, cybersécurité : des formations pratiques, en groupe ou individuelles.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/formation.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Formation vers l'autonomie</span></div>
+</div>
+</div>
 
-<article style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div class="flip" tabindex="0" role="button" aria-label="Événements &amp; contenus : retourner la carte">
+<div class="flip-in">
+<article class="face" style="background: #f2f6f7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b7a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
 <h3 style="font-size: 21px; line-height: 1.25; font-weight: 700">Événements &amp; contenus</h3>
 <p style="color: #465b63">Organisation d'événements autour du numérique, photographie, création de contenus pour vos réseaux.</p>
-</article>
+<span class="flip-hint" style="margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: #0a6fb0">Voir en image ↻</span></article>
+<div class="face back" aria-hidden="true" style="border-radius: 24px; overflow: hidden; position: relative; background: #0f232b"><img src="assets/solutions/evenements.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 20px 18px; background: linear-gradient(transparent, rgba(11,26,32,.88)); color: #ffffff; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 19px; text-align: left">Événements &amp; contenus</span></div>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -320,6 +361,7 @@ p{margin:0}
 
 </div>
 <script>document.querySelectorAll('.diapo').forEach(function(d){var p=d.querySelector('.diapo-piste'),s=p.children,pts=d.parentNode.querySelectorAll('.diapo-point'),i=0,pause=false,red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function go(n){i=(n+s.length)%s.length;p.scrollTo({left:i*p.clientWidth,behavior:red?'auto':'smooth'})}function maj(){i=Math.round(p.scrollLeft/p.clientWidth);pts.forEach(function(b,k){b.style.background=k===i?'#c9a24a':'#2a4a56';b.setAttribute('aria-current',k===i?'true':'false')})}d.querySelector('.diapo-prec').onclick=function(){go(i-1)};d.querySelector('.diapo-suiv').onclick=function(){go(i+1)};pts.forEach(function(b,k){b.onclick=function(){go(k)}});var t;p.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(maj,80)});p.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});['mouseenter','focusin','touchstart'].forEach(function(ev){d.addEventListener(ev,function(){pause=true},{passive:true})});d.addEventListener('mouseleave',function(){pause=false});if(!red)setInterval(function(){if(!pause&&!document.hidden)go(i+1)},5000)});</script>
+<script>document.querySelectorAll('.flip').forEach(function(c){function t(){c.classList.toggle('on')}c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});c.addEventListener('mouseleave',function(){c.classList.remove('on')})});</script>
 <script>document.querySelectorAll('.nav-mob a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});</script>
 
 </body>
