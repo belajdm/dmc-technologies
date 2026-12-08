@@ -48,11 +48,13 @@ p{margin:0}
 </div>
 </header>
 
-<section id="accueil" style="background: #0f232b; color: #f1f5f6">
+<section id="accueil" style="position: relative; overflow: hidden; isolation: isolate; background: #0f232b; color: #f1f5f6">
+<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/dmc-hero.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2"><source src="assets/video/dmc-hero.mp4" type="video/mp4"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15,35,43,.94) 0%, rgba(15,35,43,.82) 48%, rgba(15,35,43,.55) 100%), linear-gradient(0deg, rgba(15,35,43,.6), transparent 40%)"></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 999 1 580px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">FRANCE · CENTRAFRIQUE · CÔTE D'IVOIRE</p>
-<h1 style="font-size: clamp(40px, 5.4vw, 74px); line-height: 1.04; font-weight: 800; letter-spacing: -1px">Votre partenaire numérique, de Paris à Abidjan.</h1>
+<h1 style="font-size: clamp(40px, 5.4vw, 74px); line-height: 1.04; font-weight: 800; letter-spacing: -1px">Votre partenaire numérique, de Paris à Bangui.</h1>
 <p style="font-size: 21px; line-height: 1.5; color: #a7bcc4; max-width: 640px">Conseil, création, infogérance, cybersécurité, IA et blockchain : DMC Technologies conçoit et pilote vos projets numériques de bout en bout, avec un seul interlocuteur et un réseau d'experts sur trois pays.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
 <a href="#contact" style="background: #0dc9f8; color: #0b1a20; text-decoration: none; font-weight: 700; padding: 15px 28px; border-radius: 16px">Demander un devis gratuit</a>
@@ -78,6 +80,7 @@ p{margin:0}
 <img src="assets/logos/mcf.png" alt="Miss Centrafrique France" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/souhor.png" alt="Souhor Beauté Nature" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/web3k.png" alt="Web3K Concept" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
+<img src="assets/logos/og-five-services.png" alt="OG Five Services" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/adv.png" alt="Air Digital Vision" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/eko.png" alt="Eko Market" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/goh.png" alt="Maison GOH" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
@@ -91,6 +94,7 @@ p{margin:0}
 <img src="assets/logos/mcf.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/souhor.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/web3k.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
+<img src="assets/logos/og-five-services.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/adv.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/eko.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
 <img src="assets/logos/goh.png" alt="" aria-hidden="true" loading="lazy" style="height: 60px; width: auto; max-width: 180px; object-fit: contain; flex: none">
@@ -363,6 +367,7 @@ p{margin:0}
 
 </div>
 <script>document.querySelectorAll('.diapo').forEach(function(d){var p=d.querySelector('.diapo-piste'),arr=[].slice.call(p.children);for(var a=arr.length-1;a>0;a--){var r=Math.floor(Math.random()*(a+1)),tmp=arr[a];arr[a]=arr[r];arr[r]=tmp}arr.forEach(function(el,k){p.appendChild(el);var im=el.querySelector('img');if(im)im.loading=k===0?'eager':'lazy';var nb=el.querySelector('.diapo-num');if(nb)nb.textContent='· '+(k+1)+'/'+arr.length});var s=p.children,pts=d.parentNode.querySelectorAll('.diapo-point'),i=0,pause=false,red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function go(n){i=(n+s.length)%s.length;p.scrollTo({left:i*p.clientWidth,behavior:red?'auto':'smooth'})}function maj(){i=Math.round(p.scrollLeft/p.clientWidth);pts.forEach(function(b,k){b.style.background=k===i?'#c9a24a':'#2a4a56';b.setAttribute('aria-current',k===i?'true':'false')})}d.querySelector('.diapo-prec').onclick=function(){go(i-1)};d.querySelector('.diapo-suiv').onclick=function(){go(i+1)};pts.forEach(function(b,k){b.onclick=function(){go(k)}});var t;p.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(maj,80)});p.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});['mouseenter','focusin','touchstart'].forEach(function(ev){d.addEventListener(ev,function(){pause=true},{passive:true})});d.addEventListener('mouseleave',function(){pause=false});if(!red)setInterval(function(){if(!pause&&!document.hidden)go(i+1)},5000)});</script>
+<script>document.querySelectorAll('video.hero-video').forEach(function(v){var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');function s(){if(m&&m.matches){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}s();if(m&&m.addEventListener)m.addEventListener('change',s);document.addEventListener('visibilitychange',function(){if(!document.hidden)s()});});</script>
 <script>document.querySelectorAll('.flip').forEach(function(c){function t(){c.classList.toggle('on')}c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});c.addEventListener('mouseleave',function(){c.classList.remove('on')})});</script>
 <script>document.querySelectorAll('.nav-mob a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});</script>
 
