@@ -45,6 +45,8 @@ h3.fold-head{font-size:18px !important}
 .fold.open .fold-more .fm-close{display:inline}
 }
 p.fold-head{gap:0}
+.fh-txt{display:flex;flex-direction:column;gap:10px}
+@media (max-width:760px){.fh-txt{flex:1;gap:4px}.fh-txt h3{font-size:20px !important}}
 @media (max-width:760px){.fold-dark .fold-chev{background:rgba(13,201,248,.14);color:#0dc9f8}.fold-dark.open .fold-body{margin-top:8px}p.fold-head{gap:14px}}
 @keyframes foldIn{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.fold.open .fold-body{animation:none}.fold-chev{transition:none}}
@@ -335,9 +337,9 @@ p.fold-head{gap:0}
 <p style="font-size: 18px; color: #465b63">Des structures locales pour facturer et intervenir dans le cadre légal de chaque pays.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #0a6fb0">FRANCE</p><h3 style="font-size: 24px; font-weight: 700">Paris</h3><p style="color: #465b63">Entreprise individuelle (micro-entreprise) immatriculée au RCS de Créteil depuis 2021.</p></div>
-<div style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #b00000">RÉPUBLIQUE CENTRAFRICAINE</p><h3 style="font-size: 24px; font-weight: 700">Bangui</h3><p style="color: #465b63">SARL de droit OHADA, siège africain du groupe, créée en 2025.</p></div>
-<div style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #1b7a45">CÔTE D'IVOIRE</p><h3 style="font-size: 24px; font-weight: 700">Abidjan</h3><p style="color: #465b63">Succursale de la SARL centrafricaine, en cours d'ouverture, au plus près de l'écosystème ivoirien.</p></div>
+<div class="fold fold-card" style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div class="fold-trigger fold-head"><span class="fh-txt"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #0a6fb0">FRANCE</p><h3 style="font-size: 24px; font-weight: 700">Paris</h3></span><span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><p class="fold-body" style="color: #465b63">Entreprise individuelle (micro-entreprise) immatriculée au RCS de Créteil depuis 2021.</p></div>
+<div class="fold fold-card" style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div class="fold-trigger fold-head"><span class="fh-txt"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #b00000">RÉPUBLIQUE CENTRAFRICAINE</p><h3 style="font-size: 24px; font-weight: 700">Bangui</h3></span><span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><p class="fold-body" style="color: #465b63">SARL de droit OHADA, siège africain du groupe, créée en 2025.</p></div>
+<div class="fold fold-card" style="background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div class="fold-trigger fold-head"><span class="fh-txt"><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #1b7a45">CÔTE D'IVOIRE</p><h3 style="font-size: 24px; font-weight: 700">Abidjan</h3></span><span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><p class="fold-body" style="color: #465b63">Succursale de la SARL centrafricaine, en cours d'ouverture, au plus près de l'écosystème ivoirien.</p></div>
 </div>
 </div>
 </section>
