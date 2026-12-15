@@ -17,6 +17,7 @@ h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:0}
 p{margin:0}
 #implantations{background-color:#050d14;background-image:radial-gradient(ellipse at 78% 40%,rgba(13,201,248,.16),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(10,111,176,.22),transparent 50%),radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 141px 97px,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 211px 23px,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 77px 181px,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 263px 211px,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 171px 263px,rgba(160,230,255,.8),transparent);background-size:100% 100%,100% 100%,290px 290px,290px 290px,290px 290px,290px 290px,290px 290px,290px 290px}
 .impl-panneau[hidden],.impl-info[hidden]{display:none !important}
+@media (max-width:760px){#implantations .impl-texte{padding-top:32px}}
 @media (max-width:760px){#implantations .impl-panneau{position:relative !important;left:auto !important;bottom:auto !important;transform:none !important;width:100% !important;margin-top:8px;animation:implInM .35s ease}}@keyframes implInM{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .globe-cv{-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(closest-side,#000 80%,transparent 100%)}
 .impl-panneau{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:implIn .35s ease}@keyframes implIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -362,7 +363,7 @@ p.fold-head{gap:0}
 </section>
 
 <section id="implantations" style="background: #050d14; color: #f1f5f6; position: relative; overflow: hidden">
-<div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; position: relative">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; position: relative">
 <div class="impl-texte" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div class="impl-entete" style="display: flex; flex-direction: column; gap: 14px">
 <p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">IMPLANTATIONS</p>
@@ -371,7 +372,7 @@ p.fold-head{gap:0}
 </div>
 </div>
 <div class="impl-globe" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative">
-<canvas class="globe-cv" role="img" aria-label="Globe terrestre en rotation montrant les implantations de DMC Technologies à Paris, Bangui et Abidjan. Cliquez sur une ville pour zoomer sur le pays et lire sa description." style="width: 100%; max-width: 296px; aspect-ratio: 1 / 1; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<canvas class="globe-cv" role="img" aria-label="Globe terrestre en rotation montrant les implantations de DMC Technologies à Paris, Bangui et Abidjan. Cliquez sur une ville pour zoomer sur le pays et lire sa description." style="width: 100%; max-width: 440px; aspect-ratio: 5 / 4; display: block; cursor: grab; touch-action: pan-y"></canvas>
 <div class="impl-panneau" role="region" aria-live="polite" aria-label="Implantation sélectionnée" hidden style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(92%, 440px); box-sizing: border-box; background: rgba(5,13,20,0.9); border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 20px 52px 20px 22px; text-align: left">
 <button type="button" class="impl-fermer" aria-label="Fermer et revenir au globe" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 99px; background: rgba(13,201,248,0.14); color: #0dc9f8; font: 700 20px/1 system-ui, sans-serif; cursor: pointer">×</button>
 <div class="impl-info" data-ville="paris" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #4db8ff">FRANCE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Paris</h3><p style="color: #b7c9d0; margin-top: 8px">Entreprise individuelle (micro-entreprise) immatriculée au RCS de Créteil depuis 2021.</p></div>
@@ -486,14 +487,15 @@ for(var lat=-56;lat<=83;lat+=1.8){var n=Math.max(1,Math.round(360*Math.cos(lat*R
 var etoiles=[];for(var s=0;s<160;s++)etoiles.push([Math.random(),Math.random(),Math.random()*1.2+.2,Math.random()*6.28,Math.random()*.6+.2]);
 var vec=function(lat,lon){return[Math.cos(lat*RAD)*Math.sin(lon*RAD),Math.sin(lat*RAD),Math.cos(lat*RAD)*Math.cos(lon*RAD)]};
 var L0=8,TILT=-14,ZOOM=1,cible=null,cibleTilt=null,cibleZoom=1,choisi=null,survol=null,actif=null,boites2={},dernierGeste=0,W=0,H=0,R=0,cx=0,cy=0,raf=0,t0=performance.now(),visible=true;
-function taille(){var w=cv.clientWidth||600;W=Math.round(w*DPR);H=W;cv.width=W;cv.height=H;R=W*.34*ZOOM;cx=W/2;cy=H/2;if(reduit)dessiner(t0)}
+function rayon(){return Math.min(W*.34,H*.43)*ZOOM}
+function taille(){var w=cv.clientWidth||600,h=cv.clientHeight||w;W=Math.round(w*DPR);H=Math.round(h*DPR);cv.width=W;cv.height=H;R=rayon();cx=W/2;cy=H/2;if(reduit)dessiner(t0)}
 function proj(v){var a=-L0*RAD,ca=Math.cos(a),sa=Math.sin(a);var x=v[0]*ca+v[2]*sa,z=-v[0]*sa+v[2]*ca,y=v[1];var t=TILT*RAD,ct=Math.cos(t),st=Math.sin(t);var y2=y*ct-z*st,z2=y*st+z*ct;return[cx+R*x,cy-R*y2,z2]}
 function voir(p){var dx=p[0]-cx,dy=p[1]-cy;return p[2]>0||dx*dx+dy*dy>R*R*1.0}
 function arc(a,b,k){var va=vec(a.lat,a.lon),vb=vec(b.lat,b.lon),d=Math.acos(Math.min(1,va[0]*vb[0]+va[1]*vb[1]+va[2]*vb[2])),out=[];for(var i=0;i<=k;i++){var t=i/k,s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d),h=1+.22*d*Math.sin(Math.PI*t);out.push(proj([(va[0]*s1+vb[0]*s2)*h,(va[1]*s1+vb[1]*s2)*h,(va[2]*s1+vb[2]*s2)*h]))}return out}
 function orbite(t,avant){var n=90,rx=R*1.42,ry=R*.36,rot=-.35;ctx.beginPath();var deb=false;for(var i=0;i<=n;i++){var a=i/n*6.283,ok=avant?Math.sin(a)>0:Math.sin(a)<=0;var x=Math.cos(a)*rx,y=Math.sin(a)*ry,X=cx+x*Math.cos(rot)-y*Math.sin(rot),Y=cy+x*Math.sin(rot)+y*Math.cos(rot);if(ok){deb?ctx.lineTo(X,Y):ctx.moveTo(X,Y);deb=true}else deb=false}ctx.strokeStyle='rgba(13,201,248,'+(avant?.35:.12)+')';ctx.lineWidth=1*DPR;ctx.stroke();var s=(t/9000)%1*6.283;if(avant===(Math.sin(s)>0)){var x=Math.cos(s)*rx,y=Math.sin(s)*ry,X=cx+x*Math.cos(rot)-y*Math.sin(rot),Y=cy+x*Math.sin(rot)+y*Math.cos(rot);ctx.fillStyle=avant?'#e8fbff':'rgba(232,251,255,.35)';ctx.beginPath();ctx.arc(X,Y,2.4*DPR,0,6.283);ctx.fill();ctx.fillStyle='rgba(13,201,248,.25)';ctx.beginPath();ctx.arc(X,Y,6*DPR,0,6.283);ctx.fill()}}
 function etiquette(v,p,t){var f=Math.round(13*DPR),act=actif===v.id;ctx.font='700 '+f+'px "Plus Jakarta Sans",system-ui,sans-serif';var tw=ctx.measureText(v.nom).width,px=10*DPR,bx=v.g?p[0]-14*DPR-tw-px*2:p[0]+14*DPR,by=p[1]-30*DPR,bh=f+12*DPR;ctx.globalAlpha=Math.min(1,p[2]*4);ctx.strokeStyle=v.c;ctx.lineWidth=1*DPR;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(v.g?bx+tw+px*2:bx,by+bh);ctx.stroke();ctx.fillStyle=act?'rgba(10,30,40,.95)':'rgba(5,13,20,.78)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,tw+px*2,bh,6*DPR);else ctx.rect(bx,by,tw+px*2,bh);ctx.fill();ctx.stroke();ctx.fillStyle='#ffffff';ctx.fillText(v.nom,bx+px,by+bh-7*DPR);ctx.globalAlpha=1;boites2[v.id]=[p[0],p[1],bx,by,tw+px*2,bh]}
 function dessiner(t){
-R=W*.34*ZOOM;ctx.clearRect(0,0,W,H);
+R=rayon();ctx.clearRect(0,0,W,H);
 etoiles.forEach(function(e){var a=e[4]*(reduit?1:.6+.4*Math.sin(t/900+e[3]));ctx.fillStyle='rgba(220,240,255,'+a+')';ctx.fillRect(e[0]*W,e[1]*H,e[2]*DPR,e[2]*DPR)});
 var g=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.35);g.addColorStop(0,'rgba(13,201,248,.28)');g.addColorStop(1,'rgba(13,201,248,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,6.283);ctx.fill();
 orbite(t,false);
