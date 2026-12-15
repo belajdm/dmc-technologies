@@ -303,6 +303,28 @@ p.fold-head{gap:0}
 </div>
 </section>
 
+<section id="implantations" style="background: #050d14; color: #f1f5f6; position: relative; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; position: relative">
+<div class="impl-texte" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="impl-entete" style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">IMPLANTATIONS</p>
+<h2 style="font-size: 48px; line-height: 1.08; font-weight: 800; color: #ffffff">Présents là où vous êtes</h2>
+<p style="font-size: 18px; color: #a7bcc4">Des structures locales pour facturer et intervenir dans le cadre légal de chaque pays.</p>
+</div>
+</div>
+<div class="impl-globe" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative">
+<canvas class="globe-cv" role="img" aria-label="Globe terrestre en rotation montrant les implantations de DMC Technologies à Paris, Bangui et Abidjan. Cliquez sur une ville pour zoomer sur le pays et lire sa description." style="width: 100%; max-width: 440px; aspect-ratio: 5 / 4; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div class="impl-panneau" role="region" aria-live="polite" aria-label="Implantation sélectionnée" hidden style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(92%, 440px); box-sizing: border-box; background: rgba(5,13,20,0.9); border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 20px 52px 20px 22px; text-align: left">
+<button type="button" class="impl-fermer" aria-label="Fermer et revenir au globe" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 99px; background: rgba(13,201,248,0.14); color: #0dc9f8; font: 700 20px/1 system-ui, sans-serif; cursor: pointer">×</button>
+<div class="impl-info" data-ville="paris" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #4db8ff">FRANCE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Paris</h3><p style="color: #b7c9d0; margin-top: 8px">Entreprise individuelle (micro-entreprise) immatriculée au RCS de Créteil depuis 2021.</p></div>
+<div class="impl-info" data-ville="bangui" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff6b6b">RÉPUBLIQUE CENTRAFRICAINE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Bangui</h3><p style="color: #b7c9d0; margin-top: 8px">SARL de droit OHADA, siège africain du groupe, créée en 2025.</p></div>
+<div class="impl-info" data-ville="abidjan" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #3cd07a">CÔTE D'IVOIRE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Abidjan</h3><p style="color: #b7c9d0; margin-top: 8px">Succursale de la SARL centrafricaine, en cours d'ouverture, au plus près de l'écosystème ivoirien.</p></div>
+</div>
+<div class="impl-acces"><button type="button" data-aller="paris">Paris</button><button type="button" data-aller="bangui">Bangui</button><button type="button" data-aller="abidjan">Abidjan</button></div>
+</div>
+</div>
+</section>
+
 <section style="background: #0f232b; color: #f1f5f6">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
@@ -358,28 +380,6 @@ p.fold-head{gap:0}
 <div class="fold fold-card" style="border: 1px solid #d3dde0; border-top: 6px solid #3cd07a; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 class="fold-trigger fold-head" style="font-size: 20px; font-weight: 700">Institutions &amp; ambassades<span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></h3><p class="fold-body" style="color: #465b63">Digitalisation des services, sécurité des systèmes, image numérique.</p></div>
 <div class="fold fold-card" style="border: 1px solid #d3dde0; border-top: 6px solid #d20000; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 class="fold-trigger fold-head" style="font-size: 20px; font-weight: 700">Investisseurs &amp; porteurs de projets<span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></h3><p class="fold-body" style="color: #465b63">Structuration, sécurisation et traçabilité de projets numériques.</p></div>
 <div class="fold fold-card" style="border: 1px solid #d3dde0; border-top: 6px solid #0a9ff1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 class="fold-trigger fold-head" style="font-size: 20px; font-weight: 700">Associations &amp; ONG<span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></h3><p class="fold-body" style="color: #465b63">Transparence des dons, outils de gestion, communication.</p></div>
-</div>
-</div>
-</section>
-
-<section id="implantations" style="background: #050d14; color: #f1f5f6; position: relative; overflow: hidden">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; position: relative">
-<div class="impl-texte" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div class="impl-entete" style="display: flex; flex-direction: column; gap: 14px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">IMPLANTATIONS</p>
-<h2 style="font-size: 48px; line-height: 1.08; font-weight: 800; color: #ffffff">Présents là où vous êtes</h2>
-<p style="font-size: 18px; color: #a7bcc4">Des structures locales pour facturer et intervenir dans le cadre légal de chaque pays.</p>
-</div>
-</div>
-<div class="impl-globe" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative">
-<canvas class="globe-cv" role="img" aria-label="Globe terrestre en rotation montrant les implantations de DMC Technologies à Paris, Bangui et Abidjan. Cliquez sur une ville pour zoomer sur le pays et lire sa description." style="width: 100%; max-width: 440px; aspect-ratio: 5 / 4; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<div class="impl-panneau" role="region" aria-live="polite" aria-label="Implantation sélectionnée" hidden style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(92%, 440px); box-sizing: border-box; background: rgba(5,13,20,0.9); border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 20px 52px 20px 22px; text-align: left">
-<button type="button" class="impl-fermer" aria-label="Fermer et revenir au globe" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 99px; background: rgba(13,201,248,0.14); color: #0dc9f8; font: 700 20px/1 system-ui, sans-serif; cursor: pointer">×</button>
-<div class="impl-info" data-ville="paris" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #4db8ff">FRANCE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Paris</h3><p style="color: #b7c9d0; margin-top: 8px">Entreprise individuelle (micro-entreprise) immatriculée au RCS de Créteil depuis 2021.</p></div>
-<div class="impl-info" data-ville="bangui" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ff6b6b">RÉPUBLIQUE CENTRAFRICAINE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Bangui</h3><p style="color: #b7c9d0; margin-top: 8px">SARL de droit OHADA, siège africain du groupe, créée en 2025.</p></div>
-<div class="impl-info" data-ville="abidjan" hidden><p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #3cd07a">CÔTE D'IVOIRE</p><h3 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-top: 4px">Abidjan</h3><p style="color: #b7c9d0; margin-top: 8px">Succursale de la SARL centrafricaine, en cours d'ouverture, au plus près de l'écosystème ivoirien.</p></div>
-</div>
-<div class="impl-acces"><button type="button" data-aller="paris">Paris</button><button type="button" data-aller="bangui">Bangui</button><button type="button" data-aller="abidjan">Abidjan</button></div>
 </div>
 </div>
 </section>
