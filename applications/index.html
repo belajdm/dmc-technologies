@@ -48,7 +48,9 @@ details[open] summary::after{content:"–"}
 </div>
 </header>
 
-<section id="top" style="background: #0f232b; color: #f1f5f6">
+<section id="top" style="position: relative; overflow: hidden; isolation: isolate; background: #0f232b; color: #f1f5f6">
+<video class="hero-video" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="../assets/video/dmc-hero.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2"><source src="../assets/video/dmc-hero.mp4" type="video/mp4"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(15,35,43,.88), rgba(15,35,43,.72)), linear-gradient(0deg, rgba(15,35,43,.5), transparent 45%)"></div>
 <div style="max-width: 900px; margin: 0 auto; padding: 88px 24px 64px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
 <p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">APPLICATIONS</p>
 <h1 style="font-size: clamp(36px, 5vw, 60px); line-height: 1.05; font-weight: 800">Nos applications</h1>
@@ -77,9 +79,8 @@ details[open] summary::after{content:"–"}
 </div>
 <div class="apercu" style="border-radius: 18px; overflow: hidden; border: 1px solid #d3dde0; background: #ffffff; box-shadow: 0 12px 32px rgba(15,35,43,.10)">
 <div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #0f232b"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff5f57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #febc2e"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28c840"></span><span style="margin-left: 10px; font-size: 13px; color: #a7bcc4">arbre.dmc-technologies.fr</span></div>
-<iframe src="https://www.arbre.dmc-technologies.fr" title="Application Arbre généalogique de DMC Technologies" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display: block; width: 100%; height: 560px; border: 0; background: #ffffff"></iframe>
+<a href="https://www.arbre.dmc-technologies.fr" target="_blank" rel="noopener" aria-label="Ouvrir l'application Arbre généalogique" style="display: block"><img src="../assets/applications/arbre-apercu.svg" alt="Aperçu de l'application Arbre généalogique : un arbre familial sur un tableau blanc, avec la fiche d'une personne ouverte à droite" width="1200" height="760" loading="lazy" style="display: block; width: 100%; height: auto"></a>
 </div>
-<p style="grid-column: 2; font-size: 14px; color: #465b63; margin-top: -18px">L'aperçu ne s'affiche pas ? <a href="https://www.arbre.dmc-technologies.fr" target="_blank" rel="noopener">Ouvrez l'application dans un nouvel onglet</a>.</p>
 </article>
 
 <aside style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: 20px; padding: 24px 28px; background: #0f232b; color: #f1f5f6">
@@ -88,7 +89,7 @@ details[open] summary::after{content:"–"}
 </aside>
 </div>
 </section>
-<style>@media (max-width: 900px){.app{grid-template-columns: minmax(0, 1fr) !important}.app > p{grid-column: 1 !important;margin-top: 0 !important}.app .apercu iframe{height: 460px !important}}</style>
+<style>@media (max-width: 900px){.app{grid-template-columns: minmax(0, 1fr) !important}.app .apercu iframe{height: 460px !important}}</style>
 
 <footer style="border-top: 1px solid #d3dde0; background: #f2f6f7">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 13px; color: #465b63">

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Aperçu de l'application Arbre généalogique">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#c9d5d9"/></pattern></defs>
+<rect width="1200" height="760" fill="#f2f6f7"/>
+<rect width="1200" height="64" fill="#fff"/><line x1="0" y1="64" x2="1200" y2="64" stroke="#d3dde0"/>
+<rect x="24" y="16" width="32" height="32" rx="9" fill="#0a6fb0"/><path d="M40 22v8M32 38v-4h16v4M40 30v4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<text x="68" y="38" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="#0f232b">Famille Exemple</text>
+<text x="68" y="55" font-family="Inter,Arial,sans-serif" font-size="11" fill="#465b63">Enregistré automatiquement</text>
+<rect x="828" y="14" width="160" height="36" rx="12" fill="#fff" stroke="#d3dde0"/><text x="908" y="37" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#0f232b">Exporter en PDF</text>
+<rect x="1000" y="14" width="176" height="36" rx="12" fill="#0a6fb0"/><text x="1088" y="37" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">Partager l'arbre</text>
+<rect x="20" y="88" width="56" height="236" rx="16" fill="#fff" stroke="#d3dde0"/>
+<rect x="30" y="100" width="36" height="36" rx="10" fill="#e3f1fa"/>
+<path d="M48 112v16M40 120h16" stroke="#0a6fb0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M40 154h16M40 160h10" stroke="#0a6fb0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M42 190l12 12M54 190l-12 12" stroke="#0a6fb0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M40 232a8 8 0 1 0 16 0a8 8 0 1 0-16 0" stroke="#0a6fb0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M40 268h16v16h-16z" stroke="#0a6fb0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<rect x="96" y="88" width="780" height="648" rx="18" fill="url(#g)" stroke="#d3dde0"/>
+<path d="M330 178h20" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M340 178V290H330V330" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M660 216V290H560V330" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M430 368h30" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M445 368V480" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M235 480H655M235 480V520M445 480V520M655 480V520" stroke="#8aa1aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g><rect x="130" y="144" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="130" y="140" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="168" cy="178" r="22" fill="#465b63"/><text x="168" y="184" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">JK</text>
+<text x="202" y="173" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Jean K.</text>
+<text x="202" y="195" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1938 – 2011</text></g>
+<g><rect x="350" y="144" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="350" y="140" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="388" cy="178" r="22" fill="#0a6fb0"/><text x="388" y="184" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">MA</text>
+<text x="422" y="173" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Marie A.</text>
+<text x="422" y="195" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1942</text></g>
+<g><rect x="560" y="144" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="560" y="140" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="598" cy="178" r="22" fill="#465b63"/><text x="598" y="184" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">PD</text>
+<text x="632" y="173" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Paul D.</text>
+<text x="632" y="195" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1940 – 2019</text></g>
+<g><rect x="230" y="334" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="230" y="330" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="268" cy="368" r="22" fill="#0dc9f8"/><text x="268" y="374" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">AK</text>
+<text x="302" y="363" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Awa K.</text>
+<text x="302" y="385" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1966</text></g>
+<g><rect x="460" y="334" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="460" y="330" width="200" height="76" rx="14" fill="#fff" stroke="#0a6fb0" stroke-width="3"/>
+<circle cx="498" cy="368" r="22" fill="#0a6fb0"/><text x="498" y="374" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">SD</text>
+<text x="532" y="363" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Samuel D.</text>
+<text x="532" y="385" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1964</text></g>
+<g><rect x="135" y="524" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="135" y="520" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="173" cy="558" r="22" fill="#0dc9f8"/><text x="173" y="564" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">LD</text>
+<text x="207" y="553" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Léa D.</text>
+<text x="207" y="575" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1992</text></g>
+<g><rect x="345" y="524" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="345" y="520" width="200" height="76" rx="14" fill="#fff" stroke="#d3dde0" stroke-width="1.5"/>
+<circle cx="383" cy="558" r="22" fill="#0a6fb0"/><text x="383" y="564" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">YD</text>
+<text x="417" y="553" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">Yann D.</text>
+<text x="417" y="575" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">1995</text></g>
+<g><rect x="555" y="524" width="200" height="76" rx="14" fill="#0f232b" opacity=".06"/><rect x="555" y="520" width="200" height="76" rx="14" fill="#fff" stroke="#0a6fb0" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="593" cy="558" r="22" fill="#c9d5d9"/><text x="593" y="564" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">+</text>
+<text x="627" y="553" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f232b">+ Ajouter</text>
+<text x="627" y="575" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">enfant</text></g>
+<rect x="900" y="88" width="276" height="648" rx="18" fill="#fff" stroke="#d3dde0"/>
+<circle cx="1038" cy="160" r="40" fill="#0a6fb0"/><text x="1038" y="168" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">SD</text>
+<text x="1038" y="232" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#0f232b">Samuel D.</text>
+<text x="1038" y="256" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#465b63">Né en 1964</text>
+<text x="924" y="296" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#0a6fb0">PARENTS</text>
+<rect x="924" y="306" width="228" height="36" rx="10" fill="#f2f6f7"/><text x="938" y="329" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0f232b">Paul D. · conjointe</text>
+<text x="924" y="366" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#0a6fb0">CONJOINTE</text>
+<rect x="924" y="376" width="228" height="36" rx="10" fill="#f2f6f7"/><text x="938" y="399" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0f232b">Awa K.</text>
+<text x="924" y="436" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#0a6fb0">ENFANTS</text>
+<rect x="924" y="446" width="228" height="36" rx="10" fill="#f2f6f7"/><text x="938" y="469" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0f232b">Léa D., Yann D.</text>
+<text x="924" y="506" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#0a6fb0">PHOTOS</text>
+<rect x="924" y="516" width="228" height="36" rx="10" fill="#f2f6f7"/><text x="938" y="539" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0f232b">3 photos</text>
+<rect x="924" y="672" width="228" height="44" rx="12" fill="#0a6fb0"/><text x="1038" y="700" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">Modifier la fiche</text>
+<rect x="116" y="680" width="120" height="40" rx="12" fill="#fff" stroke="#d3dde0"/><text x="176" y="706" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0f232b">–   100 %   +</text>
+</svg>
