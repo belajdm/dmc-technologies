@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applications — DMC Technologies</title>
-<meta name="description" content="Les applications de DMC Technologies : arbre généalogique en ligne et outils numériques, utilisables depuis un navigateur.">
+<meta name="description" content="Les applications de DMC Technologies : arbre généalogique en ligne, achat de cryptomonnaies avec Stripe et outils numériques, utilisables depuis un navigateur.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>#chargement{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .4s ease}#chargement.fin{opacity:0;pointer-events:none}.vu #chargement{display:none}#chargement img{width:96px;height:96px;border-radius:22px;object-fit:cover;box-shadow:0 0 0 1px rgba(15,35,43,.08),0 8px 28px rgba(232,135,58,.35);animation:dmcPulse 1.6s ease-in-out infinite}#chargement span{width:72px;height:3px;border-radius:3px;background:#d3dde0;overflow:hidden;position:relative}#chargement span::after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:#0a6fb0;animation:dmcBar 1.1s ease-in-out infinite}@keyframes dmcPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 1px rgba(15,35,43,.08),0 8px 28px rgba(232,135,58,.25)}50%{transform:scale(1.04);box-shadow:0 0 0 1px rgba(15,35,43,.08),0 10px 36px rgba(232,135,58,.5)}}@keyframes dmcBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}@media (prefers-reduced-motion:reduce){#chargement img,#chargement span::after{animation:none}}</style>
 <script>try{if(sessionStorage.getItem('dmc-vu'))document.documentElement.classList.add('vu')}catch(e){}</script>
@@ -81,6 +81,34 @@ details[open] summary::after{content:"–"}
 <div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #0f232b"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff5f57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #febc2e"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28c840"></span><span style="margin-left: 10px; font-size: 13px; color: #a7bcc4">arbre.dmc-technologies.fr</span></div>
 <a href="https://arbre.dmc-technologies.fr" target="_blank" rel="noopener" aria-label="Ouvrir l'application Arbre généalogique" style="display: block"><img src="../assets/applications/arbre-apercu.svg" alt="Aperçu de l'application Arbre généalogique : un arbre familial sur un tableau blanc, avec la fiche d'une personne ouverte à droite" width="1200" height="760" loading="lazy" style="display: block; width: 100%; height: auto"></a>
 </div>
+ </article>
+
+<article id="crypto" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px; align-items: start; border: 1px solid #d3dde0; border-radius: 24px; padding: 28px; background: #f2f6f7" class="app">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="16" fill="#0f232b"></rect><g fill="none" stroke="#0dc9f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="12" height="12" rx="2"></rect><rect x="31" y="31" width="12" height="12" rx="2"></rect><rect x="31" y="13" width="12" height="12" rx="2"></rect><path d="M25 19h6M37 25v6"></path></g></svg>
+<p style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #0a6fb0">RAMPE CRYPTO · AVEC STRIPE</p>
+<h2 style="font-size: 32px; line-height: 1.15">Acheter des cryptomonnaies</h2>
+<p style="color: #465b63; font-size: 17px">Achetez du Bitcoin, de l'Ethereum, du Solana ou de l'USDC par carte bancaire, Apple Pay ou Google Pay, et recevez-les directement dans votre portefeuille.</p>
+<ul style="margin: 0; padding-left: 20px; color: #465b63; display: flex; flex-direction: column; gap: 6px">
+<li>Paiement et vérification d'identité assurés par Stripe</li>
+<li>Frais affichés avant de payer</li>
+<li>Disponible pour les résidents de l'Union européenne et des États-Unis</li>
+</ul>
+<p style="font-size: 14px; color: #465b63; border-left: 3px solid #0a6fb0; padding-left: 12px">Le service est fourni par Stripe, qui agit comme vendeur et gère la conformité. DMC Technologies n'achète, ne vend ni ne conserve de cryptomonnaies pour vous et ne donne pas de conseil en investissement. Les cryptomonnaies sont volatiles : vous pouvez perdre tout ou partie de la somme investie.</p>
+</div>
+<form id="fCrypto" style="display: flex; flex-direction: column; gap: 16px; border-radius: 18px; border: 1px solid #d3dde0; background: #ffffff; padding: 24px; box-shadow: 0 12px 32px rgba(15,35,43,.10)">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Montant en euros
+<input name="montant" type="number" min="1" step="1" value="50" inputmode="numeric" required style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #b9c8cd; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-weight: 700; margin-bottom: 8px">Cryptomonnaie</legend>
+<div class="crypto-grille" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px">
+<label class="crypto-choix"><input type="radio" name="actif" value="btc|bitcoin" checked> Bitcoin <small>BTC</small></label>
+<label class="crypto-choix"><input type="radio" name="actif" value="eth|ethereum"> Ethereum <small>ETH</small></label>
+<label class="crypto-choix"><input type="radio" name="actif" value="sol|solana"> Solana <small>SOL</small></label>
+<label class="crypto-choix"><input type="radio" name="actif" value="usdc|ethereum"> USDC <small>Ethereum</small></label>
+</div></fieldset>
+<button type="submit" style="font: inherit; font-weight: 700; background: #0a6fb0; color: #ffffff; border: 0; padding: 14px 24px; border-radius: 16px; min-height: 48px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px">Continuer sur Stripe<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+<p id="cryptoMsg" role="status" style="font-size: 14px; color: #465b63">La page sécurisée de Stripe s'ouvre dans un nouvel onglet ; le montant et la cryptomonnaie y sont pré-remplis.</p>
+</form>
 </article>
 
 <aside style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: 20px; padding: 24px 28px; background: #0f232b; color: #f1f5f6">
@@ -89,7 +117,17 @@ details[open] summary::after{content:"–"}
 </aside>
 </div>
 </section>
-<style>@media (max-width: 900px){.app{grid-template-columns: minmax(0, 1fr) !important}.app .apercu iframe{height: 460px !important}}</style>
+<style>@media (max-width: 900px){.app{grid-template-columns: minmax(0, 1fr) !important}.app .apercu iframe{height: 460px !important}}
+.crypto-choix{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid #b9c8cd;border-radius:12px;min-height:48px;box-sizing:border-box;cursor:pointer;font-weight:600}
+.crypto-choix small{color:#465b63;font-weight:400}.crypto-choix:has(input:checked){border-color:#0a6fb0;background:#eaf4fb}
+.site #crypto form,.site #crypto ul,.site #crypto p{text-align:left}
+@media (max-width:560px){#crypto{padding:20px !important}#crypto form{padding:18px !important}.crypto-grille{grid-template-columns:minmax(0,1fr) !important}}</style>
+<script>(function(){var f=document.getElementById('fCrypto');if(!f)return;var msg=document.getElementById('cryptoMsg'),SECOURS='https://crypto.link.com';
+function charger(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+var pret=null;function stripeOnramp(){if(!pret)pret=charger('https://js.stripe.com/endive/stripe.js').then(function(){return charger('https://crypto-js.stripe.com/crypto-onramp-outer.js')});return pret}
+f.addEventListener('submit',function(e){e.preventDefault();var w=window.open('','_blank');if(w)w.opener=null;
+var m=Math.max(1,Math.round(+f.montant.value||0)),a=f.actif.value.split('|');msg.textContent='Ouverture de la page Stripe…';
+stripeOnramp().then(function(){var url=window.StripeOnramp.Standalone({amount:{source_amount:String(m)},supported_destination_currencies:['btc','eth','sol','usdc'],supported_destination_networks:['bitcoin','ethereum','solana'],destination_currency:a[0],destination_network:a[1]}).getUrl();return url}).catch(function(){return SECOURS}).then(function(url){if(w){w.location.href=url}else{window.location.href=url}msg.textContent='La page Stripe est ouverte dans un nouvel onglet.'})})})();</script>
 
 <footer style="border-top: 1px solid #d3dde0; background: #f2f6f7">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 13px; color: #465b63">
