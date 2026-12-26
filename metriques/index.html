@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Métriques des canaux — DMC Technologies</title>
+<style>
+  :root {
+    color-scheme: light;
+    --plane: #f4f7f8; --surface: #ffffff; --ink: #0b1a20; --ink-2: #465b63;
+    --grid: #e4eaec; --axis: #c5d1d5; --ring: #d3dde0;
+    --s1: #0a6fb0; --s2: #e8873a; --wash: rgba(15,35,43,0.05);
+    --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plane); color: var(--ink);
+    font: 16px/1.5 "Cabin", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  .site-head { background: #ffffff; border-bottom: 1px solid #d3dde0; }
+  .site-head div { max-width: 1120px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .site-head img { height: 40px; width: auto; display: block; }
+  .site-head a.back { color: #0a6fb0; font-weight: 600; text-decoration: none; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 56px; }
+  h1 { font-size: 24px; margin: 0; line-height: 1.2; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  h3 { font-size: 14px; margin: 0; font-weight: 600; }
+  p { margin: 0; }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 13px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; padding: 7px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--s1); color: #ffffff; }
+  button.plain { border: 1px solid var(--ring); background: var(--surface); color: var(--ink); font: inherit; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  button.plain:hover, .seg button:hover { background: var(--wash); }
+  .seg button[aria-pressed="true"]:hover { background: #08568a; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+  section { margin-top: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; min-width: 0; }
+  .grid { display: grid; gap: 12px; }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .head { margin-bottom: 12px; }
+  .chan { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .chan .handle { overflow-wrap: anywhere; text-align: right; }
+  dl.figs { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+  dl.figs dt { color: var(--ink-2); }
+  dl.figs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .hero { font-size: 30px; font-weight: 650; line-height: 1.1; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 24px; font-weight: 650; }
+  .bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 10px 12px; align-items: center; }
+  .bars .track { height: 18px; position: relative; border-left: 1px solid var(--axis); }
+  .bars .bar { height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bars .val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .chart { position: relative; margin-top: 8px; }
+  .chart svg { display: block; max-width: 100%; overflow: visible; }
+  .chart text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px;
+    padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); white-space: nowrap; display: none; z-index: 2; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  .key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 500; font-size: 13px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .scroll { overflow-x: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { border: 1px solid var(--ring); border-radius: 999px; padding: 2px 9px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  .banner { border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; border: 1px solid var(--ring); background: var(--surface); }
+  .banner.demo { border-color: var(--warn); }
+  .state { display: flex; gap: 8px; align-items: baseline; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; transform: translateY(-1px); }
+  form.gate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  form.gate input { font: inherit; padding: 8px 10px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 240px; }
+  a { color: inherit; }
+  .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  @media (min-width: 900px) { .wide { grid-column: span 2; } }
+  @media (max-width: 520px) { h1 { font-size: 21px; } .hero { font-size: 26px; } }
+</style>
+</head>
+<body>
+<header class="site-head"><div>
+  <a href="../" aria-label="DMC Technologies, accueil"><img src="../assets/dmc-logo-horizontal.svg" alt="DMC Technologies"></a>
+  <a class="back" href="../">Retour au site</a>
+</div></header>
+<main>
+  <header class="top">
+    <div>
+      <h1>Métriques des canaux</h1>
+      <p class="muted" id="sub">WhatsApp, Instagram, Facebook et Threads</p>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <div class="seg" role="group" aria-label="Période">
+        <button type="button" data-days="7" aria-pressed="false">7 jours</button>
+        <button type="button" data-days="28" aria-pressed="true">28 jours</button>
+      </div>
+      <button type="button" class="plain" id="refresh">Actualiser</button>
+      <button type="button" class="plain" id="logout" hidden>Déconnexion</button>
+    </div>
+  </header>
+  <div id="app" aria-live="polite"></div>
+</main>
+
+<script>
+// ─── Réglage ───────────────────────────────────────────────────────────────
+// Adresse du serveur de métriques (Worker Cloudflare), sans barre oblique finale.
+const API_URL = "https://dmc-metrics.belaj-dm.workers.dev";
+// ───────────────────────────────────────────────────────────────────────────
+
+const SAMPLE = /*SAMPLE*/null;
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY_NAME = "dmc-metrics-key";
+const NAMES = { whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", threads: "Threads" };
+const app = document.getElementById("app");
+let days = 28;
+
+const store = {
+  get() { try { return localStorage.getItem(KEY_NAME) || ""; } catch { return ""; } },
+  set(v) { try { v ? localStorage.setItem(KEY_NAME, v) : localStorage.removeItem(KEY_NAME); } catch {} },
+};
+let memoryKey = store.get();
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
+  return el;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs, text) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+const nf = new Intl.NumberFormat("fr-FR");
+const cf = new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 });
+const fmt = (v) => (typeof v === "number" ? nf.format(v) : "—");
+const short = (v) => (typeof v === "number" ? (Math.abs(v) >= 10000 ? cf.format(v) : nf.format(v)) : "—");
+const dshort = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
+const dlong = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" });
+const pf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+const pct = (a, b) => (typeof a === "number" && b > 0 ? pf.format((a / b) * 100) + " %" : "—");
+
+// ─── Courbe : une ou deux séries, une seule échelle, survol avec repère ─────
+function lineChart(series, unit) {
+  const pts = series[0].points;
+  const wrap = h("div", { class: "chart" });
+  if (!pts.length) { wrap.append(h("p", { class: "muted small", text: "Aucune donnée sur la période." })); return wrap; }
+  const plot = h("div", { style: "position:relative" });
+  const tip = h("div", { class: "tip" });
+  const H = 180, L = 44, R = 12, T = 10, B = 24;
+  const max = Math.max(1, ...series.flatMap((se) => se.points.map((p) => p.value)));
+  const step = niceStep(max / 3);
+  const top = Math.ceil(max / step) * step;
+  let lastW = 0;
+  const draw = () => {
+    const W = Math.max(240, Math.round(plot.clientWidth || 560));
+    if (W === lastW) return;
+    lastW = W;
+    const x = (i) => L + (pts.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (pts.length - 1));
+    const y = (v) => T + (H - T - B) * (1 - v / top);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+      "aria-label": `${series.map((se) => se.name).join(" et ")} par jour, du ${dshort(pts[0].date)} au ${dshort(pts[pts.length - 1].date)}` });
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+      svg.append(s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, short(v)));
+    }
+    svg.append(s("text", { x: L, y: H - 5, "text-anchor": "start" }, dshort(pts[0].date)));
+    if (pts.length > 1) svg.append(s("text", { x: W - R, y: H - 5, "text-anchor": "end" }, dshort(pts[pts.length - 1].date)));
+    for (const se of series) {
+      const d = se.points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+      svg.append(s("path", { d, fill: "none", stroke: se.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    }
+    const cross = s("line", { y1: T, y2: H - B, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+    const dots = series.map((se) => s("circle", { r: 4.5, fill: se.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }));
+    const hit = s("rect", { x: L, y: 0, width: W - L - R, height: H, fill: "transparent" });
+    svg.append(cross, ...dots, hit);
+    const show = (clientX) => {
+      const box = svg.getBoundingClientRect();
+      const px = clientX - box.left;
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - L) / (W - L - R)) * (pts.length - 1 || 1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      tip.replaceChildren(h("div", { class: "muted", text: dlong(pts[i].date) }));
+      series.forEach((se, k) => {
+        const p = se.points[i];
+        dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(p.value)); dots[k].setAttribute("visibility", "visible");
+        tip.append(h("div", null, h("span", { class: "key", style: `background:${se.color}` }), `${se.name} : `, h("b", { text: fmt(p.value) }), unit ? ` ${unit}` : ""));
+      });
+      tip.style.display = "block";
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(W - tw, x(i) > W / 2 ? x(i) - tw - 12 : x(i) + 12)) + "px";
+      tip.style.top = "0px";
+    };
+    const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); };
+    hit.addEventListener("pointermove", (e) => show(e.clientX));
+    hit.addEventListener("pointerdown", (e) => show(e.clientX));
+    hit.addEventListener("pointerleave", hide);
+    plot.replaceChildren(svg, tip);
+  };
+  wrap.append(plot);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(plot); else requestAnimationFrame(draw);
+  if (series.length > 1) {
+    wrap.append(h("div", { class: "legend" }, series.map((se) => h("span", null, h("span", { class: "key", style: `background:${se.color}` }), se.name))));
+  }
+  wrap.append(h("details", null, h("summary", { text: "Voir les données" }),
+    h("div", { class: "scroll" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", { text: "Jour" }), series.map((se) => h("th", { class: "n", text: se.name })))),
+      h("tbody", null, pts.map((p, i) => h("tr", null, h("td", { text: dshort(p.date) }), series.map((se) => h("td", { class: "n", text: fmt(se.points[i].value) })))))))));
+  return wrap;
+}
+function niceStep(raw) {
+  const pow = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+  const f = raw / pow;
+  return Math.max(1, (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pow);
+}
+
+// ─── Sections ───────────────────────────────────────────────────────────────
+function unavailable(c) { return h("p", { class: "muted small", text: `Indisponible : ${c.error}` }); }
+
+function summaryCard(id, c) {
+  const rows = id === "whatsapp"
+    ? [["Messages envoyés", c.sent], ["Messages délivrés", c.delivered], ["Messages reçus", c.received]]
+    : [["Abonnés", c.audience], ["Vues", c.views], ["Interactions", c.engagement]];
+  return h("div", { class: "card" },
+    h("div", { class: "chan" }, h("h3", { text: NAMES[id] }), h("span", { class: "muted small handle", text: c.ok ? c.name : "" })),
+    c.ok ? h("dl", { class: "figs" }, rows.flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: fmt(v) })])) : unavailable(c));
+}
+
+function audienceSection(ch) {
+  const rows = ["instagram", "facebook", "threads"].map((id) => ({ id, c: ch[id] }));
+  const max = Math.max(1, ...rows.map((r) => (r.c.ok && typeof r.c.audience === "number" ? r.c.audience : 0)));
+  const total = rows.reduce((t, r) => t + (r.c.ok && typeof r.c.audience === "number" ? r.c.audience : 0), 0);
+  const bars = h("div", { class: "bars" });
+  for (const { id, c } of rows) {
+    const v = c.ok ? c.audience : null;
+    bars.append(h("div", { text: NAMES[id] }),
+      h("div", { class: "track" }, typeof v === "number" ? h("div", { class: "bar", style: `width:${(v / max) * 100}%`, title: `${NAMES[id]} : ${fmt(v)} abonnés` }) : null),
+      h("div", { class: "val", text: typeof v === "number" ? fmt(v) : "indisponible" }));
+  }
+  const fb = ch.facebook;
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Audience" }), h("p", { class: "muted small", text: "Abonnés par canal, à ce jour. WhatsApp n'a pas d'abonnés." })),
+    h("div", { class: "card" },
+      h("div", { class: "tile", style: "margin-bottom:16px" }, h("div", { class: "label", text: "Abonnés cumulés" }), h("div", { class: "hero", text: fmt(total) })),
+      bars,
+      fb.ok && typeof fb.newFollowers === "number" ? h("p", { class: "muted small", style: "margin-top:12px", text: `Facebook : ${fmt(fb.newFollowers)} nouveaux abonnés sur la période.` }) : null));
+}
+
+function reachSection(ch) {
+  const defs = [
+    ["instagram", "comptes", [["Comptes touchés", "reach"], ["Vues", "views"]]],
+    ["facebook", "vues", [["Vues des contenus", "views"], ["Personnes touchées", "reach"]]],
+    ["threads", "vues", [["Vues", "views"], ["Clics sur les liens", "clicks"]]],
+  ];
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Portée et vues" }),
+      h("p", { class: "muted small", text: "Évolution par jour. Chaque canal mesure différemment : les échelles ne sont pas comparables d'un graphique à l'autre." })),
+    h("div", { class: "grid g3" }, defs.map(([id, unit, figs]) => {
+      const c = ch[id];
+      if (!c.ok) return h("div", { class: "card" }, h("h3", { text: NAMES[id] }), unavailable(c));
+      return h("div", { class: "card" },
+        h("div", { class: "chan" }, h("h3", { text: `${NAMES[id]} — ${c.series.label.toLowerCase()}` })),
+        h("dl", { class: "figs" }, figs.flatMap(([k, f]) => [h("dt", { text: k }), h("dd", { text: fmt(c[f]) })])),
+        lineChart([{ name: c.series.label, color: "var(--s1)", points: c.series.points }], unit));
+    })));
+}
+
+function engagementSection(ch) {
+  const ids = ["instagram", "facebook", "threads"];
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Engagement" }), h("p", { class: "muted small", text: "Interactions reçues sur la période." })),
+    h("div", { class: "card scroll" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", { text: "Canal" }), h("th", { class: "n", text: "Interactions" }), h("th", { text: "Détail" }))),
+      h("tbody", null, ids.map((id) => {
+        const c = ch[id];
+        if (!c.ok) return h("tr", null, h("td", { text: NAMES[id] }), h("td", { class: "n", text: "—" }), h("td", null, unavailable(c)));
+        const parts = Object.entries(c.breakdown || {}).filter(([, v]) => typeof v === "number");
+        return h("tr", null, h("td", { text: NAMES[id] }), h("td", { class: "n", text: fmt(c.engagement) }),
+          h("td", null, h("div", { class: "tags" }, parts.map(([k, v]) => h("span", { class: "tag", text: `${k} ${fmt(v)}` }))),
+            c.breakdownScope ? h("div", { class: "muted small", style: "margin-top:4px", text: `Détail ${c.breakdownScope}.` }) : null));
+      })))));
+}
+
+function whatsappSection(c) {
+  const head = h("div", { class: "head" }, h("h2", { text: "Messages WhatsApp" }), h("p", { class: "muted small", text: "Messages échangés par jour sur votre compte WhatsApp Business." }));
+  if (!c.ok) return h("section", null, head, h("div", { class: "card" }, unavailable(c)));
+  const cats = { MARKETING: "Marketing", UTILITY: "Utilitaire", AUTHENTICATION: "Authentification", SERVICE: "Service", AUTHENTICATION_INTERNATIONAL: "Authentification internationale", REFERRAL_CONVERSION: "Depuis une publicité" };
+  const tiles = [["Envoyés", fmt(c.sent)], ["Délivrés", fmt(c.delivered)], ["Taux de délivrance", pct(c.delivered, c.sent)], ["Reçus", fmt(c.received)]];
+  if (c.templates) tiles.push(["Modèles lus", pct(c.templates.read, c.templates.delivered)]);
+  const quality = { GREEN: ["var(--good)", "Qualité élevée"], YELLOW: ["var(--warn)", "Qualité moyenne"], RED: ["var(--crit)", "Qualité faible"] };
+  return h("section", null, head,
+    h("div", { class: "card" },
+      h("div", { class: "tiles" }, tiles.map(([k, v]) => h("div", { class: "tile" }, h("div", { class: "label", text: k }), h("div", { class: "value", text: v })))),
+      lineChart([
+        { name: "Envoyés", color: "var(--s1)", points: c.series.points },
+        { name: "Délivrés", color: "var(--s2)", points: c.series.points.map((p) => ({ date: p.date, value: p.delivered })) },
+      ], "messages"),
+      c.billable && Object.keys(c.billable).length ? h("div", { style: "margin-top:16px" },
+        h("h3", { text: "Messages facturables par catégorie" }),
+        h("div", { class: "tags", style: "margin-top:8px" }, Object.entries(c.billable).map(([k, v]) => h("span", { class: "tag", text: `${cats[k] || k} ${fmt(v)}` })))) : null,
+      c.numbers && c.numbers.length ? h("div", { style: "margin-top:16px" },
+        h("h3", { text: "Numéros" }),
+        c.numbers.map((n) => {
+          const q = quality[n.quality];
+          return h("p", { class: "state small", style: "margin-top:6px" },
+            q ? h("span", { class: "dot", style: `background:${q[0]}` }) : null,
+            `${n.name} ${n.number}`.trim() + (q ? ` — ${q[1]}` : ""));
+        })) : null,
+      !c.templates ? h("p", { class: "muted small", style: "margin-top:12px", text: "Taux de lecture : non fourni par Meta pour ce compte (statistiques de modèles non activées)." }) : null));
+}
+
+function topicsSection(data) {
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Sujets" }),
+      h("p", { class: "muted small", text: "Mots-dièse et sujets Threads de vos publications de la période, classés par interactions." })),
+    h("div", { class: "grid g3" },
+      h("div", { class: "card scroll" }, h("h3", { text: "Sujets les plus porteurs", style: "margin-bottom:8px" }),
+        data.topics.length ? h("table", null,
+          h("thead", null, h("tr", null, h("th", { text: "Sujet" }), h("th", { class: "n", text: "Publications" }), h("th", { class: "n", text: "Interactions" }))),
+          h("tbody", null, data.topics.map((t) => h("tr", null,
+            h("td", null, h("div", { text: t.topic, style: "overflow-wrap:anywhere" }), h("div", { class: "muted small", text: t.channels.map((id) => NAMES[id]).join(", ") })),
+            h("td", { class: "n", text: fmt(t.posts) }), h("td", { class: "n", text: fmt(t.engagement) })))))
+          : h("p", { class: "muted small", text: "Aucun mot-dièse ni sujet dans les publications de la période." })),
+      h("div", { class: "card scroll wide" }, h("h3", { text: "Publications les plus engageantes", style: "margin-bottom:8px" }),
+        data.posts.length ? h("table", null,
+          h("thead", null, h("tr", null, h("th", { text: "Publication" }), h("th", { class: "n", text: "Interactions" }))),
+          h("tbody", null, data.posts.map((p) => {
+            const label = p.text || "(sans texte)";
+            const safe = p.url && /^https:\/\//.test(p.url);
+            return h("tr", null,
+              h("td", null, h("div", { class: "clip" }, safe ? h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: label }) : label),
+                h("div", { class: "muted small", text: `${NAMES[p.channel] || p.channel}${p.date ? " · " + dshort(p.date) : ""}` })),
+              h("td", { class: "n", text: fmt(p.engagement) }));
+          })))
+          : h("p", { class: "muted small", text: "Aucune publication sur la période." }))));
+}
+
+function notesSection(ch) {
+  const items = Object.entries(ch).flatMap(([id, c]) => (c.warnings || []).map((w) => `${NAMES[id]} — ${w}`));
+  if (!items.length) return null;
+  return h("section", null, h("details", { class: "card" },
+    h("summary", { text: `${items.length} mesure${items.length > 1 ? "s" : ""} non fournie${items.length > 1 ? "s" : ""} par Meta` }),
+    h("ul", { class: "small muted" }, items.map((t) => h("li", { text: t })))));
+}
+
+function render(data, demo) {
+  const ch = data.channels;
+  const p = data.period;
+  const from = new Date(p.since * 1000).toISOString().slice(0, 10);
+  const to = new Date((p.until - 86400) * 1000).toISOString().slice(0, 10);
+  document.getElementById("sub").textContent =
+    `Du ${dshort(from)} au ${dshort(to)} · mis à jour le ${new Date(data.generatedAt).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}`;
+  app.replaceChildren(
+    demo ? h("div", { class: "banner demo" }, h("strong", { text: "Données d'exemple. " }), "Ces chiffres sont fictifs et servent à montrer la page ; ils ne viennent pas de vos comptes.") : null,
+    h("section", { style: "margin-top:0" }, h("div", { class: "grid g4" }, ["whatsapp", "instagram", "facebook", "threads"].map((id) => summaryCard(id, ch[id])))),
+    audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch));
+}
+
+function gate(message) {
+  document.getElementById("filters").hidden = true;
+  const input = h("input", { type: "password", name: "key", autocomplete: "current-password", required: true, "aria-label": "Clé d'accès" });
+  const form = h("form", { class: "gate" }, input, h("button", { class: "plain", type: "submit", text: "Afficher les métriques" }));
+  form.addEventListener("submit", (e) => { e.preventDefault(); memoryKey = input.value.trim(); store.set(memoryKey); load(); });
+  app.replaceChildren(h("div", { class: "card" },
+    h("h2", { text: "Accès réservé" }),
+    h("p", { class: "muted", text: message || "Saisissez la clé d'accès pour afficher les métriques." }), form));
+  input.focus();
+}
+
+async function load(refresh) {
+  if (DEMO) {
+    if (!SAMPLE) { app.replaceChildren(h("div", { class: "card" }, h("p", { text: "Aucune donnée d'exemple dans cette page." }))); return; }
+    document.getElementById("filters").hidden = true;
+    render(SAMPLE, true);
+    return;
+  }
+  if (!API_URL) {
+    const demoBtn = h("button", { class: "plain", type: "button", style: "margin-top:12px", text: "Voir la page avec des données d'exemple" });
+    demoBtn.addEventListener("click", () => render(SAMPLE, true));
+    app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Serveur de métriques non relié" }),
+      h("p", { class: "muted", text: "L'adresse du serveur n'est pas encore renseignée dans cette page." }),
+      SAMPLE ? demoBtn : null));
+    return;
+  }
+  if (!memoryKey) return gate();
+  document.getElementById("filters").hidden = false;
+  document.getElementById("logout").hidden = false;
+  app.replaceChildren(h("p", { class: "muted", text: "Chargement des métriques…" }));
+  try {
+    const res = await fetch(`${API_URL}/metrics?days=${days}${refresh ? "&refresh=1" : ""}`, { headers: { Authorization: `Bearer ${memoryKey}` } });
+    if (res.status === 401) { memoryKey = ""; store.set(""); return gate("Clé d'accès invalide. Réessayez."); }
+    if (!res.ok) throw new Error(`Le serveur a répondu ${res.status}`);
+    render(await res.json(), false);
+  } catch (e) {
+    app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Métriques indisponibles" }),
+      h("p", { class: "muted", text: `Le serveur de métriques n'a pas répondu (${e.message}). Réessayez dans un instant.` })));
+  }
+}
+
+document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+  days = Number(b.dataset.days);
+  document.querySelectorAll(".seg button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  load();
+}));
+document.getElementById("refresh").addEventListener("click", () => load(true));
+document.getElementById("logout").addEventListener("click", () => { memoryKey = ""; store.set(""); gate(); });
+load();
+</script>
+</body>
+</html>
