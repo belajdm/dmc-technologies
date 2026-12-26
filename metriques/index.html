@@ -17,6 +17,7 @@
     --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--plane); color: var(--ink);
     font: 16px/1.5 "Cabin", "Segoe UI", system-ui, sans-serif; }
   h1, h2, h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
@@ -367,10 +368,10 @@ function render(data, demo) {
   const to = new Date((p.until - 86400) * 1000).toISOString().slice(0, 10);
   document.getElementById("sub").textContent =
     `Du ${dshort(from)} au ${dshort(to)} · mis à jour le ${new Date(data.generatedAt).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}`;
-  app.replaceChildren(
+  app.replaceChildren(...[
     demo ? h("div", { class: "banner demo" }, h("strong", { text: "Données d'exemple. " }), "Ces chiffres sont fictifs et servent à montrer la page ; ils ne viennent pas de vos comptes.") : null,
     h("section", { style: "margin-top:0" }, h("div", { class: "grid g4" }, ["whatsapp", "instagram", "facebook", "threads"].map((id) => summaryCard(id, ch[id])))),
-    audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch));
+    audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch)].filter(Boolean));
 }
 
 function gate(message) {
