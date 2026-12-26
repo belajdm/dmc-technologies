@@ -366,10 +366,10 @@ function prepare(data) {
   const p = data.period;
   const first = new Date(p.since * 1000).toISOString().slice(0, 10);
   const last = new Date((p.until - 86400) * 1000).toISOString().slice(0, 10);
-  for (const id of ["instagram", "facebook", "threads"]) {
+  // Instagram et Threads arrivent décalés d'un jour (vérifié sur les données réelles) ; Facebook est déjà aligné.
+  for (const id of ["instagram", "threads"]) {
     const c = data.channels[id];
     if (!c.ok || !c.series) continue;
-    // Meta date chaque jour par sa fin : on réaligne sur la période affichée.
     c.series.points = c.series.points
       .map((pt) => ({ ...pt, date: new Date(Date.parse(pt.date + "T00:00:00Z") + 86400000).toISOString().slice(0, 10) }))
       .filter((pt) => pt.date >= first && pt.date <= last);
