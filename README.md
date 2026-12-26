@@ -7,6 +7,7 @@ Site vitrine de DMC Technologies (France · Centrafrique · Côte d'Ivoire), pub
 - `aide/` : centre d'aide (charte des communautés, FAQ, sécurité, signalement)
 - `ressources/` : livre blanc et kits logos à télécharger
 - `applications/` : les applications DMC (arbre généalogique : arbre.dmc-technologies.fr), avec un aperçu intégré
+- `metriques/` : page privée de métriques (WhatsApp, Instagram, Facebook, Threads), protégée par une clé d'accès et alimentée par le serveur Cloudflare `dmc-metrics` ; non indexée et absente du menu
 - `telechargements/` : fichiers proposés en téléchargement (déposer ici le PDF du livre blanc)
 - `assets/` : logo DMC, favicon et logos des partenaires
 
