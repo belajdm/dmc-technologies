@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DMC Admin">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Administration — DMC Technologies</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f2f7; --ink: #000000; --ink-2: #6c6c70; --tint: #007aff; --sep: rgba(60,60,67,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --ink: #ffffff; --ink-2: #98989f; --tint: #0a84ff; --sep: rgba(84,84,88,0.6); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  nav.bar { display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
+  nav.bar a { color: var(--tint); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px; }
+  nav.bar svg { width: 12px; height: 20px; }
+  main { max-width: 760px; margin: 0 auto; padding: 4px 20px 48px; }
+  h1 { font: 700 34px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; letter-spacing: 0.01em; margin: 0; }
+  .sub { color: var(--ink-2); margin: 6px 0 0; }
+  h2 { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-2); margin: 32px 0 14px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 26px 12px; margin: 0; padding: 0; list-style: none; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .icon {
+    width: 68px; height: 68px; border-radius: 22.5%; display: grid; place-items: center; color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 6px 14px rgba(0,0,0,0.10);
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+  .icon svg { width: 36px; height: 36px; }
+  .app:hover .icon { transform: scale(1.05); }
+  .app:active .icon { transform: scale(0.94); filter: brightness(0.82); }
+  .app:focus-visible { outline: none; }
+  .app:focus-visible .icon { outline: 3px solid var(--tint); outline-offset: 3px; }
+  .name { font-size: 12px; line-height: 1.25; text-align: center; max-width: 92px; overflow-wrap: anywhere; }
+  .note { color: var(--ink-2); font-size: 13px; margin-top: 36px; padding-top: 14px; border-top: 0.5px solid var(--sep); }
+  @media (min-width: 640px) {
+    .apps { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 34px 16px; }
+    .icon { width: 84px; height: 84px; } .icon svg { width: 44px; height: 44px; }
+    .name { font-size: 13px; max-width: 112px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .icon { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Retour">
+  <a href="../"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Site</a>
+</nav>
+<main>
+  <h1>Administration</h1>
+  <p class="sub">Quelles métriques voulez-vous consulter ?</p>
+  <h2>Métriques</h2>
+  <ul class="apps" id="apps"></ul>
+  <p class="note">Chaque tableau demande votre clé d'accès à l'ouverture.</p>
+</main>
+
+<script>
+// ─── Tableaux disponibles ───────────────────────────────────────────────────
+// Pour en ajouter un : copier une ligne, changer le nom, l'adresse, l'icône et les couleurs.
+// Icônes disponibles : "courbe", "barres", "bulle", "personnes", "loupe", "panier", "globe", "euro".
+const TABLEAUX = [
+  { nom: "Canaux", detail: "WhatsApp, Instagram, Facebook, Threads", lien: "../metriques/", icone: "barres", couleurs: ["#5ac8fa", "#007aff"] },
+];
+// ────────────────────────────────────────────────────────────────────────────
+
+const ICONES = {
+  barres: '<rect x="5" y="20" width="6" height="11" rx="2"/><rect x="15" y="12" width="6" height="19" rx="2"/><rect x="25" y="5" width="6" height="26" rx="2"/>',
+  courbe: '<path d="M5 26l8-9 6 5 12-14" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  bulle: '<path d="M18 5c7.7 0 14 5.4 14 12s-6.300 12-14 12c-1.700 0-3.400-.3-4.900-.8L6 31l1.900-6C5.500 22.900 4 20.100 4 17 4 10.400 10.300 5 18 5z"/>',
+  personnes: '<circle cx="13" cy="12" r="5.500"/><path d="M3 30c0-6 4.500-9.500 10-9.500S23 24 23 30z"/><circle cx="26" cy="13.500" r="4.200"/><path d="M25 21.200c4.600.2 8 3.300 8 8.800h-7.200c0-3.400-1.200-6.200-3.300-8.100.8-.4 1.600-.7 2.500-.7z"/>',
+  loupe: '<circle cx="15.500" cy="15.500" r="9" fill="none" stroke="currentColor" stroke-width="3.600"/><path d="M22.500 22.500 31 31" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/>',
+  panier: '<path d="M4 6h4l3.600 15.500h15.800L31 10H10" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.500" cy="28" r="2.600"/><circle cx="26" cy="28" r="2.600"/>',
+  globe: '<g fill="none" stroke="currentColor" stroke-width="2.800"><circle cx="18" cy="18" r="13"/><path d="M5 18h26M18 5c4.500 4 4.500 22 0 26M18 5c-4.500 4-4.500 22 0 26"/></g>',
+  euro: '<path d="M27 9.500A11 11 0 1 0 27 26.500M5 15.500h15M5 20.500h15" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>',
+};
+
+const liste = document.getElementById("apps");
+for (const t of TABLEAUX) {
+  const a = document.createElement("a");
+  a.className = "app";
+  a.href = t.lien;
+  a.setAttribute("aria-label", t.detail ? `${t.nom} : ${t.detail}` : t.nom);
+  const icon = document.createElement("span");
+  icon.className = "icon";
+  icon.style.background = `linear-gradient(180deg, ${t.couleurs[0]}, ${t.couleurs[1]})`;
+  icon.innerHTML = `<svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">${ICONES[t.icone] || ICONES.barres}</svg>`;
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = t.nom;
+  a.append(icon, name);
+  const li = document.createElement("li");
+  li.append(a);
+  liste.append(li);
+}
+</script>
+</body>
+</html>
