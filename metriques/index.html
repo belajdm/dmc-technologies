@@ -361,7 +361,31 @@ function notesSection(ch) {
     h("ul", { class: "small muted" }, items.map((t) => h("li", { text: t })))));
 }
 
+// Ajuste les données reçues du serveur avant affichage.
+function prepare(data) {
+  const p = data.period;
+  const first = new Date(p.since * 1000).toISOString().slice(0, 10);
+  const last = new Date((p.until - 86400) * 1000).toISOString().slice(0, 10);
+  for (const id of ["instagram", "facebook", "threads"]) {
+    const c = data.channels[id];
+    if (!c.ok || !c.series) continue;
+    // Meta date chaque jour par sa fin : on réaligne sur la période affichée.
+    c.series.points = c.series.points
+      .map((pt) => ({ ...pt, date: new Date(Date.parse(pt.date + "T00:00:00Z") + 86400000).toISOString().slice(0, 10) }))
+      .filter((pt) => pt.date >= first && pt.date <= last);
+  }
+  const wa = data.channels.whatsapp;
+  // Zéro message reçu alors que des réponses ont été envoyées : Meta ne fournit pas ce compteur.
+  if (wa.ok && wa.received === 0 && wa.sent > 0) wa.received = null;
+  const fb = data.channels.facebook;
+  if (fb.ok && fb.views === null && fb.engagement === null) {
+    fb.warnings.push("vues et interactions de la Page : Meta ne renvoie rien, l'autorisation read_insights manque au jeton");
+  }
+  return data;
+}
+
 function render(data, demo) {
+  if (!demo) prepare(data);
   const ch = data.channels;
   const p = data.period;
   const from = new Date(p.since * 1000).toISOString().slice(0, 10);
