@@ -97,6 +97,17 @@
   form.gate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
   form.gate input { font: inherit; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); min-width: 240px; }
   a { color: inherit; }
+  .field { display: block; width: 100%; font: inherit; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); }
+  textarea.field { min-height: 84px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .row .field { width: auto; flex: 1 1 200px; }
+  button.plain.danger { color: var(--crit); }
+  button.plain[disabled] { opacity: 0.5; cursor: default; }
+  ul.list { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.list li { padding: 10px 0; border-top: 1px solid var(--grid); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  ul.list li > div { min-width: 0; overflow-wrap: anywhere; }
+  .msg { margin-top: 8px; font-size: 13px; }
+  .msg.err { color: var(--crit); }
   .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
   @media (min-width: 900px) { .wide { grid-column: span 2; } }
   @media (max-width: 520px) { h1 { font-size: 30px; } .hero { font-size: 30px; } h2 { font-size: 20px; } }
@@ -113,7 +124,11 @@
       <p class="muted" id="sub">WhatsApp, Instagram, Facebook et Threads</p>
     </div>
     <div class="filters" id="filters" hidden>
-      <div class="seg" role="group" aria-label="Période">
+      <div class="seg" id="orgs" role="group" aria-label="Organisation">
+        <button type="button" data-org="dmc" aria-pressed="true">DMC</button>
+        <button type="button" data-org="nge" aria-pressed="false">NG Environnement</button>
+      </div>
+      <div class="seg" id="periods" role="group" aria-label="Période">
         <button type="button" data-days="7" aria-pressed="false">7 jours</button>
         <button type="button" data-days="28" aria-pressed="true">28 jours</button>
       </div>
@@ -135,7 +150,9 @@ const DEMO = new URLSearchParams(location.search).has("demo");
 const KEY_NAME = "dmc-metrics-key";
 const NAMES = { whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", threads: "Threads" };
 const app = document.getElementById("app");
+const ORGS = { dmc: "DMC Technologies", nge: "NG Environnement" };
 let days = 28;
+let org = (() => { try { const o = new URLSearchParams(location.search).get("org") || localStorage.getItem("dmc-metrics-org"); return ORGS[o] ? o : "dmc"; } catch { return "dmc"; } })();
 
 const store = {
   get() { try { return localStorage.getItem(KEY_NAME) || ""; } catch { return ""; } },
@@ -372,6 +389,101 @@ function notesSection(ch) {
     h("ul", { class: "small muted" }, items.map((t) => h("li", { text: t })))));
 }
 
+// ─── Automatisation Threads : publications programmées, réponses, veille ────
+const when = (sec) => new Date(sec * 1000).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
+async function autoCall(path, method, body) {
+  const sep = path.includes("?") ? "&" : "?";
+  const res = await fetch(`${API_URL}${path}${sep}org=${org}`, {
+    method: method || "GET",
+    headers: { Authorization: `Bearer ${memoryKey}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Le serveur a répondu ${res.status}`);
+  return data;
+}
+
+function automationSection() {
+  const box = h("div", { class: "grid g3" }, h("div", { class: "card" }, h("p", { class: "muted small", text: "Chargement…" })));
+  const section = h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Automatisation Threads" }),
+      h("p", { class: "muted small", id: "auto-sub", text: "Publications programmées, réponses automatiques et veille. Le serveur passe toutes les 10 minutes." })),
+    box);
+  const forOrg = org;
+  const draw = (st) => { if (forOrg === org) box.replaceChildren(...automationCards(st, act)); };
+  const act = async (fn, msg, btn) => {
+    msg.className = "msg muted"; msg.textContent = "Envoi…"; if (btn) btn.disabled = true;
+    try { draw(await fn()); }
+    catch (e) { msg.className = "msg err"; msg.textContent = e.message; if (btn) btn.disabled = false; }
+  };
+  autoCall("/auto").then(draw).catch((e) => box.replaceChildren(h("div", { class: "card" }, h("p", { class: "muted small", text: `Indisponible : ${e.message}` }))));
+  return section;
+}
+
+function automationCards(st, act) {
+  const sub = document.getElementById("auto-sub");
+  if (sub) sub.textContent = st.account
+    ? `Compte @${st.account}. Le serveur passe toutes les 10 minutes.`
+    : `Compte Threads non relié : ${st.accountError || "jeton absent"}. Vous pouvez préparer les réglages, rien ne partira avant.`;
+
+  // Publications programmées
+  const text = h("textarea", { class: "field", maxlength: "500", placeholder: "Texte de la publication (500 caractères au plus)", "aria-label": "Texte de la publication" });
+  const date = h("input", { class: "field", type: "datetime-local", "aria-label": "Date et heure de publication" });
+  const addBtn = h("button", { class: "plain", type: "button", text: "Programmer" });
+  const m1 = h("p", { class: "msg muted" });
+  addBtn.addEventListener("click", () => {
+    const at = Math.floor(new Date(date.value).getTime() / 1000);
+    if (!text.value.trim() || !Number.isFinite(at)) { m1.className = "msg err"; m1.textContent = "Écrivez le texte et choisissez la date."; return; }
+    act(() => autoCall("/auto/schedule", "POST", { text: text.value, at }), m1, addBtn);
+  });
+  const labels = { pending: "En attente", published: "Publiée", error: "Échec" };
+  const sched = h("div", { class: "card" }, h("h3", { text: "Publications programmées" }),
+    h("div", { style: "margin-top:10px" }, text), h("div", { class: "row" }, date, addBtn), m1,
+    st.scheduled.length ? h("ul", { class: "list" }, st.scheduled.map((p) => {
+      const del = h("button", { class: "plain danger", type: "button", text: p.status === "pending" ? "Annuler" : "Retirer" });
+      del.addEventListener("click", () => act(() => autoCall(`/auto/schedule?id=${encodeURIComponent(p.id)}`, "DELETE"), m1, del));
+      return h("li", null, h("div", null, h("div", { class: "clip", text: p.text }),
+        h("div", { class: "muted small", text: `${labels[p.status] || p.status} · ${when(p.at)}${p.error ? " · " + p.error : ""}` })), del);
+    })) : h("p", { class: "muted small", style: "margin-top:12px", text: "Aucune publication programmée." }));
+
+  // Réponses automatiques
+  const reply = h("textarea", { class: "field", maxlength: "500", placeholder: "Message envoyé en réponse à chaque personne qui répond à vos publications", "aria-label": "Message de réponse automatique" });
+  reply.value = st.reply.message || "";
+  const m2 = h("p", { class: "msg muted" });
+  const save = h("button", { class: "plain", type: "button", text: st.reply.enabled ? "Enregistrer le message" : "Activer" });
+  save.addEventListener("click", () => act(() => autoCall("/auto/reply", "POST", { enabled: true, message: reply.value }), m2, save));
+  const off = h("button", { class: "plain danger", type: "button", text: "Désactiver" });
+  off.addEventListener("click", () => act(() => autoCall("/auto/reply", "POST", { enabled: false, message: reply.value }), m2, off));
+  const replies = h("div", { class: "card" }, h("h3", { text: "Réponses automatiques" }),
+    h("p", { class: "state small", style: "margin-top:6px" }, h("span", { class: "dot", style: `background:${st.reply.enabled ? "var(--good)" : "var(--axis)"}` }),
+      st.reply.enabled ? `Activées depuis le ${when(st.reply.since)}` : "Désactivées : aucune réponse n'est envoyée."),
+    h("div", { style: "margin-top:10px" }, reply), h("div", { class: "row" }, save, st.reply.enabled ? off : null), m2,
+    h("p", { class: "muted small", style: "margin-top:8px", text: "Une seule réponse par message reçu, uniquement pour les messages arrivés après l'activation." }),
+    st.reply.log.length ? h("ul", { class: "list" }, st.reply.log.slice(0, 6).map((l) => h("li", null, h("div", null,
+      h("div", { class: "clip", text: l.error ? `Échec : ${l.error}` : `@${l.username} : ${l.text || "(sans texte)"}` }),
+      h("div", { class: "muted small", text: when(l.at) }))))) : null);
+
+  // Veille par mots-clés
+  const kw = h("input", { class: "field", type: "text", placeholder: "Mots-clés séparés par des virgules", "aria-label": "Mots-clés de veille" });
+  kw.value = st.watch.keywords.join(", ");
+  const m3 = h("p", { class: "msg muted" });
+  const kwBtn = h("button", { class: "plain", type: "button", text: "Enregistrer" });
+  kwBtn.addEventListener("click", () => act(() => autoCall("/auto/watch", "POST", { keywords: kw.value.split(",") }), m3, kwBtn));
+  const watch = h("div", { class: "card scroll" }, h("h3", { text: "Veille par mots-clés" }),
+    h("div", { class: "row" }, kw, kwBtn), m3,
+    h("p", { class: "muted small", style: "margin-top:8px", text: st.watch.lastRun ? `Dernier relevé le ${when(st.watch.lastRun)}, puis toutes les heures.` : "Relevé toutes les heures. Tant que Meta n'a pas validé l'application, seules vos propres publications ressortent." }),
+    st.watch.error ? h("p", { class: "msg err", text: st.watch.error }) : null,
+    st.watch.results.length ? h("ul", { class: "list" }, st.watch.results.slice(0, 15).map((r) => {
+      const label = r.text || "(sans texte)";
+      const safe = r.url && /^https:\/\//.test(r.url);
+      return h("li", null, h("div", null,
+        h("div", { class: "clip" }, safe ? h("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", text: label }) : label),
+        h("div", { class: "muted small", text: `${r.keyword}${r.username ? " · @" + r.username : ""}${r.date ? " · " + new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : ""}` })));
+    })) : null);
+
+  return [sched, replies, watch];
+}
+
 // Ajuste les données reçues du serveur avant affichage.
 function prepare(data) {
   const p = data.period;
@@ -402,11 +514,12 @@ function render(data, demo) {
   const from = new Date(p.since * 1000).toISOString().slice(0, 10);
   const to = new Date((p.until - 86400) * 1000).toISOString().slice(0, 10);
   document.getElementById("sub").textContent =
-    `Du ${dshort(from)} au ${dshort(to)} · mis à jour le ${new Date(data.generatedAt).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}`;
+    `${ORGS[data.org || org]} · du ${dshort(from)} au ${dshort(to)} · mis à jour le ${new Date(data.generatedAt).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}`;
   app.replaceChildren(...[
     demo ? h("div", { class: "banner demo" }, h("strong", { text: "Données d'exemple. " }), "Ces chiffres sont fictifs et servent à montrer la page ; ils ne viennent pas de vos comptes.") : null,
     h("section", { style: "margin-top:0" }, h("div", { class: "grid g4" }, ["whatsapp", "instagram", "facebook", "threads"].map((id) => summaryCard(id, ch[id])))),
-    audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch)].filter(Boolean));
+    audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch),
+    demo ? null : automationSection()].filter(Boolean));
 }
 
 function gate(message) {
@@ -439,20 +552,32 @@ async function load(refresh) {
   document.getElementById("filters").hidden = false;
   document.getElementById("logout").hidden = false;
   app.replaceChildren(h("p", { class: "muted", text: "Chargement des métriques…" }));
+  const asked = org;
   try {
-    const res = await fetch(`${API_URL}/metrics?days=${days}${refresh ? "&refresh=1" : ""}`, { headers: { Authorization: `Bearer ${memoryKey}` } });
+    const res = await fetch(`${API_URL}/metrics?days=${days}${org === "dmc" ? "" : "&org=" + org}${refresh ? "&refresh=1" : ""}`, { headers: { Authorization: `Bearer ${memoryKey}` } });
     if (res.status === 401) { memoryKey = ""; store.set(""); return gate("Clé d'accès invalide. Réessayez."); }
     if (!res.ok) throw new Error(`Le serveur a répondu ${res.status}`);
-    render(await res.json(), false);
+    const data = await res.json();
+    if (asked !== org) return;
+    render(data, false);
   } catch (e) {
+    if (asked !== org) return;
     app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Métriques indisponibles" }),
       h("p", { class: "muted", text: `Le serveur de métriques n'a pas répondu (${e.message}). Réessayez dans un instant.` })));
   }
 }
 
-document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+document.querySelectorAll("#periods button").forEach((b) => b.addEventListener("click", () => {
   days = Number(b.dataset.days);
-  document.querySelectorAll(".seg button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  document.querySelectorAll("#periods button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  load();
+}));
+const orgButtons = document.querySelectorAll("#orgs button");
+orgButtons.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.org === org)));
+orgButtons.forEach((b) => b.addEventListener("click", () => {
+  org = b.dataset.org;
+  try { localStorage.setItem("dmc-metrics-org", org); } catch {}
+  orgButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
   load();
 }));
 document.getElementById("refresh").addEventListener("click", () => load(true));
