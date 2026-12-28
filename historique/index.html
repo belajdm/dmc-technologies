@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Historique des canaux — DMC Technologies</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --plane: #f2f2f7; --surface: #ffffff; --ink: #000000; --ink-2: #6c6c70;
+    --grid: #e5e5ea; --axis: #c7c7cc; --ring: rgba(60,60,67,0.14); --fill: rgba(118,118,128,0.12);
+    --tint: #007aff; --s1: #007aff; --s2: #ff9500; --wash: rgba(118,118,128,0.10);
+    --good: #34c759; --warn: #ff9f0a; --crit: #ff3b30;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plane: #000000; --surface: #1c1c1e; --ink: #ffffff; --ink-2: #98989f;
+      --grid: #2c2c2e; --axis: #48484a; --ring: rgba(84,84,88,0.5); --fill: rgba(118,118,128,0.24);
+      --tint: #0a84ff; --s1: #0a84ff; --s2: #dc7c00; --wash: rgba(118,118,128,0.18);
+      --good: #30d158; --warn: #ffd60a; --crit: #ff453a;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--plane); color: var(--ink);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; }
+  nav.bar { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
+  nav.bar a { color: var(--tint); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px; font-size: 17px; }
+  nav.bar svg { width: 12px; height: 20px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 4px 16px 56px; }
+  h1 { font-size: 34px; font-weight: 700; margin: 0; line-height: 1.15; letter-spacing: 0.01em; }
+  h2 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 0; font-weight: 600; }
+  p { margin: 0; }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 13px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--fill); }
+  .seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.14); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: #636366; } }
+  button.plain { border: 0; background: var(--fill); color: var(--tint); font: inherit; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  button.plain:hover { filter: brightness(0.94); }
+  button.plain:active { opacity: 0.6; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+  section { margin-top: 28px; }
+  .card { background: var(--surface); border-radius: 16px; padding: 16px; min-width: 0; }
+  .grid { display: grid; gap: 12px; }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .head { margin-bottom: 12px; }
+  .chan { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .chan .handle { overflow-wrap: anywhere; text-align: right; }
+  dl.figs { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+  dl.figs dt { color: var(--ink-2); }
+  dl.figs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .hero { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 26px; font-weight: 700; }
+  .bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 10px 12px; align-items: center; }
+  .bars .track { height: 18px; position: relative; border-left: 1px solid var(--axis); }
+  .bars .bar { height: 100%; background: var(--s1); border-radius: 0 5px 5px 0; min-width: 2px; }
+  .bars .val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .chart { position: relative; margin-top: 8px; }
+  .chart svg { display: block; max-width: 100%; overflow: visible; }
+  .chart text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 0.5px solid var(--ring); border-radius: 10px;
+    padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); white-space: nowrap; display: none; z-index: 2; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  .key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 500; font-size: 13px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .scroll { overflow-x: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--fill); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  .banner { border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--ring); background: var(--surface); }
+  .banner.demo { border-color: var(--warn); }
+  .state { display: flex; gap: 8px; align-items: baseline; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; transform: translateY(-1px); }
+  form.gate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  form.gate input { font: inherit; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); min-width: 240px; }
+  a { color: inherit; }
+  .field { display: block; width: 100%; font: inherit; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); }
+  textarea.field { min-height: 84px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .row .field { width: auto; flex: 1 1 200px; }
+  button.plain.danger { color: var(--crit); }
+  button.plain[disabled] { opacity: 0.5; cursor: default; }
+  ul.list { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.list li { padding: 10px 0; border-top: 1px solid var(--grid); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  ul.list li > div { min-width: 0; overflow-wrap: anywhere; }
+  .msg { margin-top: 8px; font-size: 13px; }
+  .msg.err { color: var(--crit); }
+  .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  @media (min-width: 900px) { .wide { grid-column: span 2; } }
+  select.field { width: auto; max-width: 100%; appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  ul.points { list-style: none; margin: 10px 0 0; padding: 0; }
+  ul.points li { padding: 9px 0; border-top: 1px solid var(--grid); display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+  ul.points li:first-child { border-top: 0; padding-top: 0; }
+  ul.points .delta { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .up { color: var(--good); } .down { color: var(--crit); }
+  @media (prefers-color-scheme: light) { .up { color: #248a3d; } .down { color: #d70015; } }
+  ol.advice { margin: 10px 0 0; padding-left: 20px; }
+  ol.advice li { padding: 5px 0; }
+  .figure { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .figure .value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) { h1 { font-size: 30px; } .hero { font-size: 30px; } h2 { font-size: 20px; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Retour">
+  <a href="../administration/"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Administration</a>
+</nav>
+<main>
+  <header class="top">
+    <div>
+      <h1>Historique</h1>
+      <p class="muted" id="sub">Évolution des canaux et résumé de la semaine</p>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <div class="seg" id="orgs" role="group" aria-label="Organisation">
+        <button type="button" data-org="dmc" aria-pressed="true">DMC</button>
+        <button type="button" data-org="nge" aria-pressed="false">NG Environnement</button>
+      </div>
+      <div class="seg" id="periods" role="group" aria-label="Période">
+        <button type="button" data-days="28" aria-pressed="false">28 jours</button>
+        <button type="button" data-days="90" aria-pressed="true">90 jours</button>
+        <button type="button" data-days="365" aria-pressed="false">1 an</button>
+      </div>
+      <button type="button" class="plain" id="refresh">Actualiser</button>
+      <button type="button" class="plain" id="logout" hidden>Déconnexion</button>
+    </div>
+  </header>
+  <div id="app" aria-live="polite"></div>
+</main>
+
+<script>
+// ─── Réglage ───────────────────────────────────────────────────────────────
+// Adresse du serveur de métriques (Worker Cloudflare), sans barre oblique finale.
+const API_URL = "https://dmc-metrics.belaj-dm.workers.dev";
+// ───────────────────────────────────────────────────────────────────────────
+
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY_NAME = "dmc-metrics-key";
+const app = document.getElementById("app");
+const ORGS = { dmc: "DMC Technologies", nge: "NG Environnement" };
+const ORDRE_CANAUX = ["whatsapp", "instagram", "facebook", "threads"];
+// Indicateur affiché d'abord pour chaque canal, puis ordre de la liste.
+const PRINCIPAL = { whatsapp: "envoyes", instagram: "portee", facebook: "vues", threads: "vues" };
+const ORDRE = ["vues", "portee", "audience", "nouveaux_abonnes", "engagement", "comptes_engages", "vues_profil", "clics",
+  "j_aime", "commentaires", "partages", "enregistrements", "reponses", "republications", "citations", "envoyes", "livres", "recus"];
+let days = 90;
+let org = (() => { try { const o = new URLSearchParams(location.search).get("org") || localStorage.getItem("dmc-metrics-org"); return ORGS[o] ? o : "dmc"; } catch { return "dmc"; } })();
+
+const store = {
+  get() { try { return localStorage.getItem(KEY_NAME) || ""; } catch { return ""; } },
+  set(v) { try { v ? localStorage.setItem(KEY_NAME, v) : localStorage.removeItem(KEY_NAME); } catch {} },
+};
+let memoryKey = store.get();
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
+  return el;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs, text) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+const nf = new Intl.NumberFormat("fr-FR");
+const cf = new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 });
+const fmt = (v) => (typeof v === "number" ? nf.format(v) : "—");
+const short = (v) => (typeof v === "number" ? (Math.abs(v) >= 10000 ? cf.format(v) : nf.format(v)) : "—");
+const dshort = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
+const dlong = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" });
+const pf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+const pct = (a, b) => (typeof a === "number" && b > 0 ? pf.format((a / b) * 100) + " %" : "—");
+
+// ─── Courbe : une ou deux séries, une seule échelle, survol avec repère ─────
+function lineChart(series, unit) {
+  const pts = series[0].points;
+  const wrap = h("div", { class: "chart" });
+  if (!pts.length) { wrap.append(h("p", { class: "muted small", text: "Aucune donnée sur la période." })); return wrap; }
+  const plot = h("div", { style: "position:relative" });
+  const tip = h("div", { class: "tip" });
+  const H = 180, L = 44, R = 12, T = 10, B = 24;
+  const max = Math.max(1, ...series.flatMap((se) => se.points.map((p) => p.value)));
+  const step = niceStep(max / 3);
+  const top = Math.ceil(max / step) * step;
+  let lastW = 0;
+  const draw = () => {
+    const W = Math.max(240, Math.round(plot.clientWidth || 560));
+    if (W === lastW) return;
+    lastW = W;
+    const x = (i) => L + (pts.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (pts.length - 1));
+    const y = (v) => T + (H - T - B) * (1 - v / top);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+      "aria-label": `${series.map((se) => se.name).join(" et ")} par jour, du ${dshort(pts[0].date)} au ${dshort(pts[pts.length - 1].date)}` });
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      svg.append(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+      svg.append(s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, short(v)));
+    }
+    svg.append(s("text", { x: L, y: H - 5, "text-anchor": "start" }, dshort(pts[0].date)));
+    if (pts.length > 1) svg.append(s("text", { x: W - R, y: H - 5, "text-anchor": "end" }, dshort(pts[pts.length - 1].date)));
+    for (const se of series) {
+      const d = se.points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+      svg.append(s("path", { d, fill: "none", stroke: se.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    }
+    const cross = s("line", { y1: T, y2: H - B, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+    const dots = series.map((se) => s("circle", { r: 4.5, fill: se.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }));
+    const hit = s("rect", { x: L, y: 0, width: W - L - R, height: H, fill: "transparent" });
+    svg.append(cross, ...dots, hit);
+    const show = (clientX) => {
+      const box = svg.getBoundingClientRect();
+      const px = clientX - box.left;
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - L) / (W - L - R)) * (pts.length - 1 || 1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      tip.replaceChildren(h("div", { class: "muted", text: dlong(pts[i].date) }));
+      series.forEach((se, k) => {
+        const p = se.points[i];
+        dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(p.value)); dots[k].setAttribute("visibility", "visible");
+        tip.append(h("div", null, h("span", { class: "key", style: `background:${se.color}` }), `${se.name} : `, h("b", { text: fmt(p.value) }), unit ? ` ${unit}` : ""));
+      });
+      tip.style.display = "block";
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(W - tw, x(i) > W / 2 ? x(i) - tw - 12 : x(i) + 12)) + "px";
+      tip.style.top = "0px";
+    };
+    const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); };
+    hit.addEventListener("pointermove", (e) => show(e.clientX));
+    hit.addEventListener("pointerdown", (e) => show(e.clientX));
+    hit.addEventListener("pointerleave", hide);
+    plot.replaceChildren(svg, tip);
+  };
+  wrap.append(plot);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(draw).observe(plot); else requestAnimationFrame(draw);
+  if (series.length > 1) {
+    wrap.append(h("div", { class: "legend" }, series.map((se) => h("span", null, h("span", { class: "key", style: `background:${se.color}` }), se.name))));
+  }
+  wrap.append(h("details", null, h("summary", { text: "Voir les données" }),
+    h("div", { class: "scroll" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", { text: "Jour" }), series.map((se) => h("th", { class: "n", text: se.name })))),
+      h("tbody", null, pts.map((p, i) => h("tr", null, h("td", { text: dshort(p.date) }), series.map((se) => h("td", { class: "n", text: fmt(se.points[i].value) })))))))));
+  return wrap;
+}
+function niceStep(raw) {
+  const pow = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+  const f = raw / pow;
+  return Math.max(1, (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pow);
+}
+const signe = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + nf.format(Math.abs(v));
+const jourLong = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+
+function libelle(data, indicateur) {
+  if (data.libelles[indicateur]) return data.libelles[indicateur];
+  if (indicateur.startsWith("facturables_")) return "Facturables : " + indicateur.slice(12).replace(/_/g, " ");
+  return indicateur.replace(/_/g, " ");
+}
+
+// ─── Résumé des 7 derniers jours ────────────────────────────────────────────
+function pointList(data, items, vide) {
+  if (!items.length) return h("p", { class: "muted small", style: "margin-top:10px", text: vide });
+  return h("ul", { class: "points" }, items.map((c) => h("li", null,
+    h("div", null, h("div", { text: `${c.libelle} · ${data.canaux[c.canal] || c.canal}` }),
+      h("div", { class: "muted small", text: `${fmt(c.semaine)} cette semaine, ${fmt(c.avant)} la précédente` })),
+    h("div", { class: `delta ${c.variation > 0 ? "up" : "down"}` }, `${c.variation > 0 ? "▲" : "▼"} ${signe(c.variation)}${c.pourcent !== null ? ` (${signe(c.pourcent)} %)` : ""}`))));
+}
+
+function summarySection(data) {
+  const r = data.resume;
+  const best = r.publications.meilleure;
+  const safe = best && best.url && /^https:\/\//.test(best.url);
+  const attente = "La comparaison commencera dès que l'historique couvrira deux semaines complètes.";
+  return h("section", { style: "margin-top:0" },
+    h("div", { class: "head" }, h("h2", { text: "Résumé de la semaine" }),
+      h("p", { class: "muted small", text: `Du ${jourLong(r.periode[0])} au ${jourLong(r.periode[1])}, comparé aux 7 jours précédents. Recalculé chaque matin après le relevé.` })),
+    h("div", { class: "grid g3" },
+      h("div", { class: "card" }, h("h3", { text: "Ce qui a marché" }),
+        pointList(data, r.hausses, r.comparable ? "Aucun indicateur en hausse cette semaine." : attente),
+        best ? h("div", { style: "margin-top:12px" },
+          h("div", { class: "muted small", text: `Meilleure publication · ${data.canaux[best.canal] || best.canal} · ${fmt(best.engagement)} interactions` }),
+          h("div", { class: "clip" }, safe ? h("a", { href: best.url, target: "_blank", rel: "noopener noreferrer", text: best.texte || "(sans texte)" }) : (best.texte || "(sans texte)"))) : null),
+      h("div", { class: "card" }, h("h3", { text: "Ce qui a baissé" }),
+        pointList(data, r.baisses, r.comparable ? "Aucun indicateur en baisse cette semaine." : attente)),
+      h("div", { class: "card" }, h("h3", { text: "Quoi publier" }),
+        r.conseils.length ? h("ol", { class: "advice" }, r.conseils.map((t) => h("li", { text: t })))
+          : h("p", { class: "muted small", style: "margin-top:10px", text: "Pas encore assez de chiffres pour une recommandation." }),
+        h("p", { class: "muted small", style: "margin-top:8px", text: "Pistes calculées à partir des chiffres relevés, sans analyse du contenu." }))),
+    r.chiffres.length || r.audiences.length ? h("details", { class: "card", style: "margin-top:12px" },
+      h("summary", { text: "Tous les chiffres de la semaine" }),
+      h("div", { class: "scroll", style: "margin-top:8px" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", { text: "Canal" }), h("th", { text: "Indicateur" }), h("th", { class: "n", text: "Cette semaine" }), h("th", { class: "n", text: "Précédente" }), h("th", { class: "n", text: "Écart" }))),
+        h("tbody", null,
+          r.chiffres.map((c) => h("tr", null, h("td", { text: data.canaux[c.canal] || c.canal }), h("td", { text: c.libelle }),
+            h("td", { class: "n", text: fmt(c.semaine) }), h("td", { class: "n", text: c.avant === null ? "—" : fmt(c.avant) }),
+            h("td", { class: "n", text: c.variation === null ? "—" : signe(c.variation) }))),
+          r.audiences.map((a) => h("tr", null, h("td", { text: data.canaux[a.canal] || a.canal }), h("td", { text: "Abonnés (en fin de semaine)" }),
+            h("td", { class: "n", text: fmt(a.abonnes) }), h("td", { class: "n", text: a.variation === null ? "—" : fmt(a.abonnes - a.variation) }),
+            h("td", { class: "n", text: a.variation === null ? "—" : signe(a.variation) }))))))) : null);
+}
+
+// ─── Évolution par canal ────────────────────────────────────────────────────
+function channelCard(data, canal) {
+  const series = data.series[canal];
+  const nom = data.canaux[canal] || canal;
+  if (!series) return h("div", { class: "card" }, h("div", { class: "chan" }, h("h3", { text: nom })),
+    h("p", { class: "muted small", text: "Aucun relevé pour ce canal sur la période." }));
+  const dispo = Object.keys(series).sort((a, b) => {
+    const ia = ORDRE.indexOf(a), ib = ORDRE.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  let courant = series[PRINCIPAL[canal]] ? PRINCIPAL[canal] : dispo[0];
+  const select = h("select", { class: "field", "aria-label": `Indicateur ${nom}` },
+    dispo.map((i) => h("option", { value: i, selected: i === courant, text: libelle(data, i) })));
+  const corps = h("div");
+  const draw = () => {
+    const points = series[courant].map(([date, value]) => ({ date, value }));
+    const cumul = courant !== "audience";
+    const valeur = cumul ? points.reduce((t, p) => t + p.value, 0) : points[points.length - 1].value;
+    const legende = cumul
+      ? `sur ${points.length} jour${points.length > 1 ? "s" : ""} relevé${points.length > 1 ? "s" : ""}${courant === "portee" ? " (cumul des jours, une même personne peut compter plusieurs fois)" : ""}`
+      : `au ${jourLong(points[points.length - 1].date)}`;
+    corps.replaceChildren(
+      h("div", { class: "figure" }, h("span", { class: "value", text: fmt(valeur) }), h("span", { class: "muted small", text: legende })),
+      lineChart([{ name: libelle(data, courant), color: "var(--s1)", points }]));
+  };
+  select.addEventListener("change", () => { courant = select.value; draw(); });
+  draw();
+  return h("div", { class: "card" },
+    h("div", { class: "chan" }, h("h3", { text: nom }), h("span", { class: "muted small handle", text: data.comptes[canal] || "" })),
+    select, corps);
+}
+
+function channelsSection(data) {
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Évolution par canal" }),
+      h("p", { class: "muted small", text: "Valeurs par jour. Choisissez l'indicateur dans chaque carte ; les échelles ne sont pas comparables d'un canal à l'autre." })),
+    h("div", { class: "grid", style: "grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))" }, ORDRE_CANAUX.map((canal) => channelCard(data, canal))));
+}
+
+function postsSection(data) {
+  if (!data.publications.length && !data.sujets.length) return null;
+  return h("section", null,
+    h("div", { class: "head" }, h("h2", { text: "Publications relevées" }),
+      h("p", { class: "muted small", text: "Les publications les plus engageantes gardées dans l'historique, avec leur dernier nombre d'interactions." })),
+    h("div", { class: "grid g3" },
+      h("div", { class: "card scroll wide" },
+        data.publications.length ? h("table", null,
+          h("thead", null, h("tr", null, h("th", { text: "Publication" }), h("th", { class: "n", text: "Interactions" }))),
+          h("tbody", null, data.publications.map((p) => {
+            const label = p.texte || "(sans texte)";
+            const safe = p.url && /^https:\/\//.test(p.url);
+            return h("tr", null,
+              h("td", null, h("div", { class: "clip" }, safe ? h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", text: label }) : label),
+                h("div", { class: "muted small", text: `${data.canaux[p.canal] || p.canal}${p.jour ? " · " + dshort(p.jour) : ""}` })),
+              h("td", { class: "n", text: fmt(p.engagement) }));
+          }))) : h("p", { class: "muted small", text: "Aucune publication relevée sur la période." })),
+      h("div", { class: "card scroll" }, h("h3", { text: "Sujets les plus porteurs", style: "margin-bottom:8px" }),
+        data.sujets.length ? h("table", null,
+          h("thead", null, h("tr", null, h("th", { text: "Sujet" }), h("th", { class: "n", text: "Interactions" }))),
+          h("tbody", null, data.sujets.map((t) => h("tr", null, h("td", { text: t.sujet, style: "overflow-wrap:anywhere" }), h("td", { class: "n", text: fmt(t.engagement) })))))
+          : h("p", { class: "muted small", text: "Aucun mot-dièse ni sujet dans les publications récentes." }))));
+}
+
+function render(data, demo) {
+  document.getElementById("sub").textContent = data.premier
+    ? `${data.nom} · historique depuis le ${jourLong(data.premier)}${data.releve_le ? " · dernier relevé le " + new Date(data.releve_le).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }) : ""}`
+    : `${data.nom} · aucun relevé pour l'instant`;
+  const echecs = data.etat.filter((e) => e.statut !== "ok");
+  app.replaceChildren(...[
+    demo ? h("div", { class: "banner demo" }, h("strong", { text: "Données d'exemple. " }), "Ces chiffres sont fictifs et servent à montrer la page ; ils ne viennent pas de vos comptes.") : null,
+    echecs.length ? h("div", { class: "banner" }, h("strong", { text: "Relevé incomplet. " }), `Le relevé du ${dshort(echecs[0].jour)} n'a pas abouti ; le serveur réessaie au passage suivant.`) : null,
+    !data.premier ? h("div", { class: "card" }, h("p", { class: "muted", text: "Le premier relevé se fait le matin, à 7 h 05. Revenez ensuite." })) : null,
+    data.premier ? summarySection(data) : null,
+    data.premier ? channelsSection(data) : null,
+    data.premier ? postsSection(data) : null,
+    h("p", { class: "muted small", style: "margin-top:28px", text: "Relevé automatique chaque matin à 7 h 05 (heure de Paris), avec un rattrapage à 13 h 05. Seuls des compteurs et vos propres publications sont enregistrés." }),
+  ].filter(Boolean));
+}
+
+// Données fictives pour ?demo : montrer la page sans clé d'accès.
+function sample() {
+  const jour = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const serie = (f) => Array.from({ length: 60 }, (_, i) => [jour(60 - i), Math.max(0, Math.round(f(i)))]);
+  const series = {
+    whatsapp: { envoyes: serie((i) => 14 + 6 * Math.sin(i / 3)), livres: serie((i) => 13 + 6 * Math.sin(i / 3)), recus: serie((i) => 9 + 4 * Math.cos(i / 4)) },
+    instagram: { portee: serie((i) => 220 + 90 * Math.sin(i / 5) + i), vues: serie((i) => 380 + 120 * Math.sin(i / 5) + i * 2), audience: serie((i) => 1180 + i * 3), engagement: serie((i) => 24 + 10 * Math.sin(i / 4)) },
+    facebook: { vues: serie((i) => 300 - i * 2 + 60 * Math.cos(i / 6)), audience: serie((i) => 2040 + i), engagement: serie((i) => 12 + 5 * Math.sin(i / 3)) },
+    threads: { vues: serie((i) => 60 + i * 4 + 30 * Math.sin(i / 2)), audience: serie((i) => 210 + i * 2), clics: serie((i) => 3 + 2 * Math.sin(i / 2)) },
+  };
+  return {
+    org, nom: ORGS[org], jours: 90, premier: jour(60), dernier: jour(1), releve_le: new Date().toISOString(), etat: [],
+    canaux: { whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook", threads: "Threads" },
+    libelles: { audience: "Abonnés", vues: "Vues", portee: "Portée", engagement: "Interactions", clics: "Clics sur les liens", envoyes: "Messages envoyés", livres: "Messages délivrés", recus: "Messages reçus" },
+    comptes: { instagram: "@exemple", facebook: "Page d'exemple", threads: "@exemple", whatsapp: "Compte d'exemple" },
+    series,
+    publications: [
+      { canal: "threads", url: null, jour: jour(2), texte: "DM+ : trois idées reçues sur l'IA en entreprise", sujet: "ia", engagement: 41 },
+      { canal: "instagram", url: null, jour: jour(9), texte: "Retour en images sur l'atelier numérique", sujet: null, engagement: 28 },
+    ],
+    sujets: [{ sujet: "#ia", publications: 4, engagement: 63, canaux: "threads,instagram" }],
+    resume: {
+      periode: [jour(7), jour(1)], precedente: [jour(14), jour(8)], comparable: true,
+      chiffres: [
+        { canal: "instagram", indicateur: "vues", libelle: "Vues", semaine: 3120, avant: 2840, variation: 280, pourcent: 10 },
+        { canal: "facebook", indicateur: "vues", libelle: "Vues", semaine: 1310, avant: 1620, variation: -310, pourcent: -19 },
+        { canal: "threads", indicateur: "vues", libelle: "Vues", semaine: 1980, avant: 1540, variation: 440, pourcent: 29 },
+      ],
+      audiences: [{ canal: "instagram", abonnes: 1357, variation: 21 }],
+      hausses: [
+        { canal: "threads", indicateur: "vues", libelle: "Vues", semaine: 1980, avant: 1540, variation: 440, pourcent: 29 },
+        { canal: "instagram", indicateur: "vues", libelle: "Vues", semaine: 3120, avant: 2840, variation: 280, pourcent: 10 },
+      ],
+      baisses: [{ canal: "facebook", indicateur: "vues", libelle: "Vues", semaine: 1310, avant: 1620, variation: -310, pourcent: -19 }],
+      publications: { total: 1, par_canal: { threads: 1 }, meilleure: { canal: "threads", url: null, jour: jour(2), texte: "DM+ : trois idées reçues sur l'IA en entreprise", engagement: 41 } },
+      meilleur_jour: { jour: "mardi", moyenne: 512 },
+      conseils: [
+        "Instagram est le canal où vos contenus ont été le plus vus (3 120 vues) : publiez-y en priorité.",
+        "Le mardi est le jour où vos contenus sont le plus vus (512 vues en moyenne) : gardez vos publications importantes pour ce jour-là.",
+        "Vues en baisse sur Facebook (-310) : c'est le premier point à relancer.",
+      ],
+    },
+  };
+}
+
+function gate(message) {
+  document.getElementById("filters").hidden = true;
+  const input = h("input", { type: "password", name: "key", autocomplete: "current-password", required: true, "aria-label": "Clé d'accès" });
+  const form = h("form", { class: "gate" }, input, h("button", { class: "plain", type: "submit", text: "Afficher l'historique" }));
+  form.addEventListener("submit", (e) => { e.preventDefault(); memoryKey = input.value.trim(); store.set(memoryKey); load(); });
+  app.replaceChildren(h("div", { class: "card" },
+    h("h2", { text: "Accès réservé" }),
+    h("p", { class: "muted", text: message || "Saisissez la clé d'accès pour afficher l'historique." }), form));
+  input.focus();
+}
+
+async function load() {
+  if (DEMO) { document.getElementById("filters").hidden = true; render(sample(), true); return; }
+  if (!memoryKey) return gate();
+  document.getElementById("filters").hidden = false;
+  document.getElementById("logout").hidden = false;
+  app.replaceChildren(h("p", { class: "muted", text: "Chargement de l'historique…" }));
+  const asked = org + days;
+  try {
+    const res = await fetch(`${API_URL}/historique?org=${org}&jours=${days}`, { headers: { Authorization: `Bearer ${memoryKey}` } });
+    if (res.status === 401) { memoryKey = ""; store.set(""); return gate("Clé d'accès invalide. Réessayez."); }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `réponse ${res.status}`);
+    if (asked !== org + days) return;
+    render(data, false);
+  } catch (e) {
+    if (asked !== org + days) return;
+    app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Historique indisponible" }),
+      h("p", { class: "muted", text: `Le serveur de métriques n'a pas répondu (${e.message}). Réessayez dans un instant.` })));
+  }
+}
+
+const periodButtons = document.querySelectorAll("#periods button");
+periodButtons.forEach((b) => b.addEventListener("click", () => {
+  days = Number(b.dataset.days);
+  periodButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  load();
+}));
+const orgButtons = document.querySelectorAll("#orgs button");
+orgButtons.forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.org === org)));
+orgButtons.forEach((b) => b.addEventListener("click", () => {
+  org = b.dataset.org;
+  try { localStorage.setItem("dmc-metrics-org", org); } catch {}
+  orgButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  load();
+}));
+document.getElementById("refresh").addEventListener("click", () => load());
+document.getElementById("logout").addEventListener("click", () => { memoryKey = ""; store.set(""); gate(); });
+load();
+</script>
+</body>
+</html>
