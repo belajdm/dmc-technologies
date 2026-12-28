@@ -9,6 +9,7 @@ Site vitrine de DMC Technologies (France · Centrafrique · Côte d'Ivoire), pub
 - `applications/` : les applications DMC (arbre généalogique : arbre.dmc-technologies.fr), avec un aperçu intégré
 - `administration/` : menu privé façon écran d'accueil d'iPhone, qui mène aux tableaux de métriques ; lien « Administration » en pied de page. Pour ajouter un tableau, compléter la liste `TABLEAUX` en haut du script de la page
 - `metriques/` : page privée de métriques (WhatsApp, Instagram, Facebook, Threads), protégée par une clé d'accès et alimentée par le serveur Cloudflare `dmc-metrics` ; non indexée et absente du menu
+- `historique/` : page privée d'historique (courbes par canal sur 28 jours, 90 jours ou 1 an, résumé de la semaine), même clé d'accès ; lit le point d'accès `/historique` du serveur `dmc-metrics`, alimenté chaque matin par un relevé dans la base D1 `dmc-bi`
 - `telechargements/` : fichiers proposés en téléchargement (déposer ici le PDF du livre blanc)
 - `assets/` : logo DMC, favicon et logos des partenaires
 
