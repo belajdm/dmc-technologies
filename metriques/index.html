@@ -106,6 +106,7 @@
   ul.list { list-style: none; margin: 12px 0 0; padding: 0; }
   ul.list li { padding: 10px 0; border-top: 1px solid var(--grid); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
   ul.list li > div { min-width: 0; overflow-wrap: anywhere; }
+  ul.list li button.plain { white-space: nowrap; flex: none; }
   .msg { margin-top: 8px; font-size: 13px; }
   .msg.err { color: var(--crit); }
   .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -484,6 +485,86 @@ function automationCards(st, act) {
   return [sched, replies, watch];
 }
 
+// ─── Publications Facebook programmées, avec illustration créée par IA ──────
+function facebookSection() {
+  const box = h("div", { class: "grid g3" }, h("div", { class: "card" }, h("p", { class: "muted small", text: "Chargement…" })));
+  const sub = h("p", { class: "muted small", text: "Posts programmés sur la Page, avec une illustration créée par IA si vous le souhaitez. Le serveur passe toutes les 10 minutes." });
+  const section = h("section", null, h("div", { class: "head" }, h("h2", { text: "Publications Facebook" }), sub), box);
+  const forOrg = org;
+  const draw = (st) => { if (forOrg === org) box.replaceChildren(...facebookCards(st, act, sub)); };
+  const act = async (fn, msg, btn) => {
+    msg.className = "msg muted"; msg.textContent = "Envoi…"; if (btn) btn.disabled = true;
+    try { draw(await fn()); }
+    catch (e) { msg.className = "msg err"; msg.textContent = e.message; if (btn) btn.disabled = false; }
+  };
+  autoCall("/fb").then(draw).catch((e) => box.replaceChildren(h("div", { class: "card" }, h("p", { class: "muted small", text: `Indisponible : ${e.message}` }))));
+  return section;
+}
+
+function facebookCards(st, act, sub) {
+  sub.textContent = st.page
+    ? `Page ${st.page.nom || st.page.id}. Le serveur passe toutes les 10 minutes.`
+    : "Page Facebook introuvable pour cette organisation : rien ne partira tant qu'elle n'est pas reliée.";
+  const picture = (src, alt) => h("img", { src, alt, style: "display:block;width:100%;max-width:320px;border-radius:12px;margin-top:10px" });
+
+  // Nouveau post
+  let imageId = null;
+  const text = h("textarea", { class: "field", maxlength: "5000", placeholder: "Texte du post Facebook", "aria-label": "Texte du post Facebook" });
+  const date = h("input", { class: "field", type: "datetime-local", "aria-label": "Date et heure de publication" });
+  const preview = h("div");
+  const m1 = h("p", { class: "msg muted" });
+  const imgBtn = h("button", { class: "plain", type: "button", text: "Créer l'illustration" });
+  const dropBtn = h("button", { class: "plain danger", type: "button", text: "Sans illustration", hidden: true });
+  const addBtn = h("button", { class: "plain", type: "button", text: "Programmer" });
+  imgBtn.addEventListener("click", async () => {
+    if (!text.value.trim()) { m1.className = "msg err"; m1.textContent = "Écrivez d'abord le texte : l'illustration en est tirée."; return; }
+    imgBtn.disabled = true; addBtn.disabled = true; m1.className = "msg muted"; m1.textContent = "Création de l'illustration, une dizaine de secondes…";
+    try {
+      const r = await autoCall("/fb/image", "POST", { text: text.value });
+      imageId = r.imageId;
+      preview.replaceChildren(picture(r.image, "Illustration proposée pour ce post"));
+      imgBtn.textContent = "Autre proposition"; dropBtn.hidden = false;
+      m1.textContent = "Vérifiez l'image avant de programmer : elle est créée par IA à partir du texte.";
+    } catch (e) { m1.className = "msg err"; m1.textContent = e.message; }
+    imgBtn.disabled = false; addBtn.disabled = false;
+  });
+  dropBtn.addEventListener("click", () => { imageId = null; preview.replaceChildren(); dropBtn.hidden = true; imgBtn.textContent = "Créer l'illustration"; m1.textContent = ""; });
+  addBtn.addEventListener("click", () => {
+    const at = Math.floor(new Date(date.value).getTime() / 1000);
+    if (!text.value.trim() || !Number.isFinite(at)) { m1.className = "msg err"; m1.textContent = "Écrivez le texte et choisissez la date."; return; }
+    act(() => autoCall("/fb/schedule", "POST", { text: text.value, at, imageId }), m1, addBtn);
+  });
+  const compose = h("div", { class: "card" }, h("h3", { text: "Nouveau post" }),
+    st.peutPublier === false ? h("p", { class: "msg err", text: "Le jeton Meta n'a pas encore l'autorisation de publier sur les Pages. Vous pouvez programmer : un post attend au plus 24 heures après son heure, puis il est abandonné." }) : null,
+    h("div", { style: "margin-top:10px" }, text),
+    st.images ? h("div", { class: "row" }, imgBtn, dropBtn) : h("p", { class: "muted small", style: "margin-top:8px", text: "Création d'illustrations non reliée au serveur." }),
+    preview,
+    h("div", { class: "row" }, date, addBtn), m1);
+
+  // Posts programmés et publiés
+  const labels = { pending: "En attente", published: "Publié", error: "Échec", expired: "Abandonné" };
+  const m2 = h("p", { class: "msg muted" });
+  const list = h("div", { class: "card wide" }, h("h3", { text: "Posts programmés" }), m2,
+    st.posts.length ? h("ul", { class: "list" }, st.posts.map((p) => {
+      const holder = h("div");
+      const see = p.imageId && p.status === "pending" ? h("button", { class: "plain", type: "button", text: "Voir l'image" }) : null;
+      if (see) see.addEventListener("click", async () => {
+        see.disabled = true;
+        try { holder.replaceChildren(picture((await autoCall(`/fb/image?id=${encodeURIComponent(p.imageId)}`)).image, "Illustration du post")); see.hidden = true; }
+        catch (e) { m2.className = "msg err"; m2.textContent = e.message; see.disabled = false; }
+      });
+      const del = h("button", { class: "plain danger", type: "button", text: p.status === "pending" ? "Annuler" : "Retirer" });
+      del.addEventListener("click", () => act(() => autoCall(`/fb/schedule?id=${encodeURIComponent(p.id)}`, "DELETE"), m2, del));
+      return h("li", null,
+        h("div", null, h("div", { class: "clip", text: p.text }),
+          h("div", { class: "muted small", text: `${labels[p.status] || p.status} · ${when(p.at)}${p.imageId ? " · avec illustration" : ""}${p.error ? " · " + p.error : ""}` }),
+          holder),
+        h("div", { class: "row", style: "margin-top:0;flex-wrap:nowrap" }, see, del));
+    })) : h("p", { class: "muted small", style: "margin-top:12px", text: "Aucun post programmé." }));
+
+  return [compose, list];
+}
+
 // Ajuste les données reçues du serveur avant affichage.
 function prepare(data) {
   const p = data.period;
@@ -519,7 +600,7 @@ function render(data, demo) {
     demo ? h("div", { class: "banner demo" }, h("strong", { text: "Données d'exemple. " }), "Ces chiffres sont fictifs et servent à montrer la page ; ils ne viennent pas de vos comptes.") : null,
     h("section", { style: "margin-top:0" }, h("div", { class: "grid g4" }, ["whatsapp", "instagram", "facebook", "threads"].map((id) => summaryCard(id, ch[id])))),
     audienceSection(ch), reachSection(ch), engagementSection(ch), whatsappSection(ch.whatsapp), topicsSection(data), notesSection(ch),
-    demo ? null : automationSection()].filter(Boolean));
+    demo ? null : automationSection(), demo ? null : facebookSection()].filter(Boolean));
 }
 
 function gate(message) {
