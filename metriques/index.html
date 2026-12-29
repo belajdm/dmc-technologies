@@ -543,12 +543,24 @@ function topicsSection(data) {
           : h("p", { class: "muted small", text: "Aucune publication sur la période." }))));
 }
 
+// Limite d'appels atteinte chez Meta : la mesure revient d'elle-même.
+const isRateLimited = (w) => /rate limit|\(code (4|17|32|613)\)/i.test(w);
+const RETRY_MS = 16 * 60 * 1000;
+let retryTimer = null;
+
 function notesSection(ch) {
-  const items = Object.entries(ch).flatMap(([id, c]) => (c.warnings || []).map((w) => `${NAMES[id]} — ${w}`));
-  if (!items.length) return null;
-  return h("section", null, h("details", { class: "card" },
-    h("summary", { text: `${items.length} mesure${items.length > 1 ? "s" : ""} non fournie${items.length > 1 ? "s" : ""} par Meta` }),
-    h("ul", { class: "small muted" }, items.map((t) => h("li", { text: t })))));
+  const all = Object.entries(ch).flatMap(([id, c]) => (c.warnings || []).map((w) => ({ id, w })));
+  if (!all.length) return null;
+  const pl = (n) => (n > 1 ? "s" : "");
+  const group = (list, title, text) => !list.length ? null : h("details", { class: "card" },
+    h("summary", { text: title }),
+    h("ul", { class: "small muted" }, list.map((x) => h("li", { text: text(x) }))));
+  const soft = all.filter((x) => isRateLimited(x.w));
+  const hard = all.filter((x) => !isRateLimited(x.w));
+  return h("section", null,
+    group(soft, `${soft.length} mesure${pl(soft.length)} temporairement indisponible${pl(soft.length)}, nouvel essai automatique`,
+      (x) => `${NAMES[x.id]} — ${x.w.split(" : ")[0]} : limite d'appels atteinte chez Meta, nouvel essai dans un quart d'heure environ`),
+    group(hard, `${hard.length} mesure${pl(hard.length)} non fournie${pl(hard.length)} par Meta`, (x) => `${NAMES[x.id]} — ${x.w}`));
 }
 
 // ─── Automatisation Threads : publications programmées, réponses, veille ────
@@ -803,6 +815,7 @@ async function load(refresh) {
   document.getElementById("filters").hidden = false;
   document.getElementById("logout").hidden = false;
   app.replaceChildren(h("p", { class: "muted", text: "Chargement des métriques…" }));
+  clearTimeout(retryTimer);
   const asked = org;
   try {
     const res = await fetch(`${API_URL}/metrics?days=${days}${org === "dmc" ? "" : "&org=" + org}${refresh ? "&refresh=1" : ""}`, { headers: { Authorization: `Bearer ${memoryKey}` } });
@@ -811,6 +824,8 @@ async function load(refresh) {
     const data = await res.json();
     if (asked !== org) return;
     render(data, false);
+    // Mesures limitées par Meta : la page se recharge seule, sans forcer le serveur.
+    if (Object.values(data.channels || {}).some((c) => (c.warnings || []).some(isRateLimited))) retryTimer = setTimeout(() => load(), RETRY_MS);
   } catch (e) {
     if (asked !== org) return;
     app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Métriques indisponibles" }),
