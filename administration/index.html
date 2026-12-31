@@ -124,70 +124,72 @@ for (const t of TABLEAUX) {
 }
 
 // ─── En-tête : oscilloscope décoratif ───────────────────────────────────────
-// Trois traces aux couleurs du logo DMC (rouge, vert, bleu) qui défilent. Les signaux sont
-// aléatoires : ils ne représentent aucune mesure. Animation arrêtée si l'onglet est masqué
-// ou si l'appareil demande moins de mouvement (une image fixe est alors dessinée).
+// Trois traces aux couleurs du logo DMC (rouge, vert, bleu). Chaque trace est recalculée à chaque
+// image : amplitude, fréquence et forme changent en direct, avec des salves et une rémanence d'écran.
+// Les signaux sont simulés : ils ne représentent aucune mesure. Animation arrêtée si l'onglet est
+// masqué ou si l'appareil demande moins de mouvement (une image fixe est alors dessinée).
 (() => {
   const canvas = document.getElementById("scope");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const PAS = 2, VITESSE = 110;
+  const FOND = "5, 8, 12", TOUR = 6.283;
   const hasard = (a, b) => a + Math.random() * (b - a);
   const traces = [["#ff3b3b", 0.27], ["#3cd07a", 0.5], ["#0dc9f8", 0.73]].map(([couleur, ligne]) => ({
-    couleur, ligne, points: [], phase: hasard(0, 6), phase2: hasard(0, 6),
-    f: 1, fCible: hasard(0.5, 2.6), a: 0.5, aCible: hasard(0.3, 1), change: 0, salve: 0, salvePhase: 0,
+    couleur, ligne, phase: hasard(0, TOUR), phase2: hasard(0, TOUR), phaseMod: hasard(0, TOUR),
+    a: 0.2, aCible: hasard(0.4, 1), k: hasard(2, 5), kCible: hasard(2, 7), w: hasard(3, 8), wCible: hasard(3, 12),
+    h: 0.2, hCible: hasard(0, 0.5), change: hasard(0.3, 1.5), salves: [],
   }));
-  let largeur = 0, hauteur = 0, temps = 0, reste = 0, dernier = 0, image = 0;
+  let largeur = 0, hauteur = 0, dernier = 0, image = 0;
 
-  function echantillon(t, dt) {
-    t.change -= dt;
-    if (t.change <= 0) {
-      t.change = hasard(1.2, 3.8); t.fCible = hasard(0.4, 3.2); t.aCible = hasard(0.2, 1);
-      if (Math.random() < 0.3) { t.salve = 1; t.salvePhase = 0; }
+  function evoluer(dt) {
+    for (const t of traces) {
+      t.change -= dt;
+      if (t.change <= 0) {
+        t.change = hasard(0.7, 2.6);
+        t.aCible = hasard(0.15, 1); t.kCible = hasard(1.5, 9); t.wCible = hasard(2, 16) * (Math.random() < 0.25 ? -1 : 1); t.hCible = hasard(0, 0.6);
+        if (Math.random() < 0.45) t.salves.push({ x: hasard(0.1, 0.9), force: hasard(0.5, 1.1), age: 0, vitesse: hasard(-0.25, 0.25), f: hasard(40, 90) });
+      }
+      const p = Math.min(1, dt * 2.2);
+      t.a += (t.aCible - t.a) * p; t.k += (t.kCible - t.k) * p; t.w += (t.wCible - t.w) * p; t.h += (t.hCible - t.h) * p;
+      t.phase += t.w * dt; t.phase2 += t.w * 1.9 * dt; t.phaseMod += 1.3 * dt;
+      for (const s of t.salves) { s.age += dt; s.x += s.vitesse * dt; }
+      t.salves = t.salves.filter((s) => s.age < 1.6);
     }
-    t.f += (t.fCible - t.f) * Math.min(1, dt * 1.6);
-    t.a += (t.aCible - t.a) * Math.min(1, dt * 1.6);
-    t.phase += 6.283 * t.f * dt; t.phase2 += 6.283 * t.f * 2.7 * dt;
-    t.salvePhase += 6.283 * 9 * dt; t.salve *= Math.exp(-dt * 2.4);
-    return t.a * (0.72 * Math.sin(t.phase) + 0.2 * Math.sin(t.phase2)) + 0.9 * t.salve * Math.sin(t.salvePhase) + hasard(-0.035, 0.035);
   }
 
-  function avancer(dt) {
-    reste += dt * VITESSE;
-    const n = Math.min(Math.floor(reste / PAS), 4000);
-    reste -= n * PAS;
-    const max = Math.ceil(largeur / PAS) + 2;
-    for (let i = 0; i < n; i++) for (const t of traces) { t.points.push(echantillon(t, PAS / VITESSE)); if (t.points.length > max) t.points.shift(); }
-    temps += dt;
+  function valeur(t, u) {
+    const c = u - 0.5;
+    let v = t.a * (Math.sin(TOUR * t.k * c - t.phase) + t.h * Math.sin(TOUR * t.k * 2.3 * c + t.phase2)) * (0.72 + 0.28 * Math.sin(TOUR * 1.4 * c + t.phaseMod));
+    for (const s of t.salves) { const d = (u - s.x) / 0.06; v += s.force * Math.exp(-d * d - s.age * 2.6) * Math.sin(s.f * (u - s.x) - s.age * 30); }
+    return v + hasard(-0.03, 0.03);
   }
 
-  function dessiner() {
-    ctx.fillStyle = "#05080c"; ctx.fillRect(0, 0, largeur, hauteur);
+  function grille(force) {
     const maille = Math.max(26, Math.round(hauteur / 8));
-    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(120, 200, 255, 0.09)"; ctx.beginPath();
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(120, 200, 255, " + 0.09 * force + ")"; ctx.beginPath();
     for (let x = largeur % maille; x < largeur; x += maille) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, hauteur); }
     for (let y = (hauteur / 2) % maille; y < hauteur; y += maille) { ctx.moveTo(0, y + 0.5); ctx.lineTo(largeur, y + 0.5); }
     ctx.stroke();
-    ctx.strokeStyle = "rgba(120, 200, 255, 0.22)"; ctx.beginPath();
+    ctx.strokeStyle = "rgba(120, 200, 255, " + 0.22 * force + ")"; ctx.beginPath();
     ctx.moveTo(0, Math.round(hauteur / 2) + 0.5); ctx.lineTo(largeur, Math.round(hauteur / 2) + 0.5);
     for (let x = largeur % (maille / 5); x < largeur; x += maille / 5) { ctx.moveTo(x, hauteur / 2 - 3); ctx.lineTo(x, hauteur / 2 + 3); }
     ctx.stroke();
-    const amplitude = hauteur * 0.13;
+  }
+
+  // remanence : 1 = image nette (première image, image fixe), sinon l'image précédente s'estompe.
+  function dessiner(remanence) {
+    ctx.fillStyle = "rgba(" + FOND + ", " + remanence + ")"; ctx.fillRect(0, 0, largeur, hauteur);
+    grille(remanence);
+    const amplitude = hauteur * 0.12, pas = 3;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     for (const t of traces) {
-      const depart = largeur - (t.points.length - 1) * PAS;
       ctx.beginPath();
-      t.points.forEach((v, i) => { const x = depart + i * PAS, y = hauteur * t.ligne - v * amplitude; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      for (let x = 0; x <= largeur + pas; x += pas) { const y = hauteur * t.ligne - valeur(t, x / largeur) * amplitude; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.strokeStyle = t.couleur; ctx.shadowColor = t.couleur;
-      ctx.globalAlpha = 0.28; ctx.lineWidth = 6; ctx.shadowBlur = 14; ctx.stroke();
+      ctx.globalAlpha = 0.25; ctx.lineWidth = 6; ctx.shadowBlur = 14; ctx.stroke();
       ctx.globalAlpha = 1; ctx.lineWidth = 1.8; ctx.shadowBlur = 6; ctx.stroke();
-      const fin = t.points[t.points.length - 1] || 0;
-      ctx.shadowBlur = 12; ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(largeur - 1, hauteur * t.ligne - fin * amplitude, 2.4, 0, 6.283); ctx.fill();
       ctx.shadowBlur = 0;
     }
-    const fondu = ctx.createLinearGradient(0, 0, Math.min(140, largeur * 0.25), 0);
-    fondu.addColorStop(0, "#05080c"); fondu.addColorStop(1, "rgba(5, 8, 12, 0)");
-    ctx.fillStyle = fondu; ctx.fillRect(0, 0, Math.min(140, largeur * 0.25), hauteur);
   }
 
   function taille() {
@@ -196,20 +198,19 @@ for (const t of TABLEAUX) {
     largeur = r.width; hauteur = r.height;
     canvas.width = Math.round(largeur * d); canvas.height = Math.round(hauteur * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const manque = Math.ceil(largeur / PAS) + 2 - traces[0].points.length;
-    if (manque > 0) { const garde = reste; reste = 0; avancer(manque * PAS / VITESSE); reste = garde; }
-    dessiner();
+    dessiner(1);
   }
 
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)");
   function boucle(maintenant) {
     image = 0;
     if (calme.matches || document.hidden) { dernier = 0; return; }
-    avancer(Math.min(0.1, dernier ? (maintenant - dernier) / 1000 : 0)); dernier = maintenant;
-    dessiner();
+    evoluer(Math.min(0.05, dernier ? (maintenant - dernier) / 1000 : 0.016)); dernier = maintenant;
+    dessiner(0.34);
     image = requestAnimationFrame(boucle);
   }
   const relancer = () => { if (!image && !calme.matches && !document.hidden) { dernier = 0; image = requestAnimationFrame(boucle); } };
+  for (let i = 0; i < 90; i++) evoluer(0.03);
   taille();
   if (window.ResizeObserver) new ResizeObserver(taille).observe(canvas); else window.addEventListener("resize", taille);
   document.addEventListener("visibilitychange", relancer);
