@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Numéros privés — DMC Technologies</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --plane: #f2f2f7; --surface: #ffffff; --ink: #000000; --ink-2: #6c6c70;
+    --grid: #e5e5ea; --ring: rgba(60,60,67,0.14); --fill: rgba(118,118,128,0.12);
+    --tint: #007aff; --good: #34c759; --crit: #ff3b30; --off: #e9e9ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plane: #000000; --surface: #1c1c1e; --ink: #ffffff; --ink-2: #98989f;
+      --grid: #2c2c2e; --ring: rgba(84,84,88,0.5); --fill: rgba(118,118,128,0.24);
+      --tint: #0a84ff; --good: #30d158; --crit: #ff453a; --off: #39393d;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--plane); color: var(--ink);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; }
+  nav.bar { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; }
+  nav.bar a { color: var(--tint); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px; font-size: 17px; }
+  nav.bar svg { width: 12px; height: 20px; }
+  main { max-width: 720px; margin: 0 auto; padding: 4px 16px 56px; }
+  h1 { font-size: 34px; font-weight: 700; margin: 0; line-height: 1.15; }
+  h2 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  p { margin: 0; }
+  .muted { color: var(--ink-2); }
+  .small { font-size: 13px; }
+  header.top { margin-bottom: 16px; }
+  .card { background: var(--surface); border-radius: 16px; padding: 16px; min-width: 0; margin-top: 16px; }
+  button.plain { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--fill); color: var(--tint); font: inherit; font-size: 15px; font-weight: 500; padding: 0 16px; min-height: 44px; border-radius: 999px; cursor: pointer; }
+  button.plain:active { opacity: 0.6; }
+  button.link { border: 0; background: none; color: var(--tint); font: inherit; font-size: 17px; min-height: 44px; padding: 0 4px; cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+  input[type="text"], input[type="tel"], input[type="search"], input[type="password"] { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); font: inherit; padding: 0 12px; }
+  form.add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 12px; }
+  form.gate { display: flex; gap: 8px; margin-top: 12px; }
+  label.field { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+  form.add button { align-self: end; }
+  @media (max-width: 560px) { form.add { grid-template-columns: 1fr; } }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile { background: var(--surface); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .tile .pic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; flex: none; }
+  .tile .pic svg { width: 20px; height: 20px; }
+  .tile b { font-size: 24px; font-weight: 700; line-height: 1.1; display: block; font-variant-numeric: tabular-nums; }
+  ul.list { list-style: none; margin: 8px 0 0; padding: 0; }
+  ul.list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--grid); min-height: 60px; }
+  ul.list li:first-child { border-top: 0; }
+  .who { flex: 1; min-width: 0; }
+  .who b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who span { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--ink-2); display: grid; place-items: center; font-weight: 600; font-size: 15px; flex: none; }
+  li.on .avatar { background: var(--good); color: #fff; }
+  .avatar svg { width: 18px; height: 18px; }
+  button.switch { position: relative; width: 51px; height: 31px; border-radius: 999px; border: 0; background: var(--off); cursor: pointer; flex: none; transition: background 0.2s; padding: 0; }
+  button.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: transform 0.2s; }
+  button.switch[aria-checked="true"] { background: var(--good); }
+  button.switch[aria-checked="true"]::after { transform: translateX(20px); }
+  button.switch[disabled] { opacity: 0.5; }
+  .hit { display: grid; place-items: center; min-width: 51px; min-height: 44px; }
+  .error { color: var(--crit); font-size: 14px; margin-top: 8px; min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { button.switch, button.switch::after { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Retour">
+  <a href="../administration/"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Administration</a>
+  <button type="button" class="link" id="logout" hidden>Déconnexion</button>
+</nav>
+<main>
+  <header class="top">
+    <h1>Numéros privés</h1>
+    <p class="muted">Le robot WhatsApp DMC ne leur répond pas et n'enregistre rien sur eux.</p>
+  </header>
+  <div id="app"></div>
+  <p class="error" id="error" role="alert"></p>
+</main>
+
+<script>
+// Adresse du serveur de métriques (Worker Cloudflare), sans barre oblique finale.
+const API_URL = "https://dmc-metrics.belaj-dm.workers.dev";
+
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY_NAME = "dmc-metrics-key";
+const app = document.getElementById("app");
+const erreur = document.getElementById("error");
+const store = {
+  get() { try { return localStorage.getItem(KEY_NAME) || ""; } catch { return ""; } },
+  set(v) { try { v ? localStorage.setItem(KEY_NAME, v) : localStorage.removeItem(KEY_NAME); } catch {} },
+};
+let memoryKey = store.get();
+let contacts = [];
+let filtre = "";
+
+const CADENAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const BULLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c4.700 0 8.500 3.200 8.500 7.200s-3.800 7.200-8.500 7.200c-1 0-2-.2-2.900-.4L4.500 20l1.200-3.600C4.300 15.100 3.500 13.300 3.500 11.200 3.500 7.200 7.300 4 12 4z"/></svg>';
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "text") el.textContent = v; else if (k === "html") el.innerHTML = v; else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.filter(Boolean));
+  return el;
+}
+const numeroLisible = (n) => "+" + String(n).replace(/^(33)(\d)(\d\d)(\d\d)(\d\d)(\d\d)$/, "$1 $2 $3 $4 $5 $6");
+const initiales = (nom) => (nom || "").replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/).slice(0, 2).map((m) => m[0] || "").join("").toUpperCase();
+const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+async function appel(methode, suffixe, corps) {
+  if (DEMO) return demo(methode, suffixe, corps);
+  const res = await fetch(API_URL + "/prives" + (suffixe || ""), {
+    method: methode,
+    headers: Object.assign({ Authorization: "Bearer " + memoryKey }, corps ? { "Content-Type": "application/json" } : {}),
+    body: corps ? JSON.stringify(corps) : undefined,
+  });
+  if (res.status === 401) { memoryKey = ""; store.set(""); gate("Clé d'accès invalide. Réessayez."); throw new Error("clé"); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "réponse " + res.status);
+  return data;
+}
+
+function ligne(c) {
+  const bouton = h("button", { type: "button", class: "switch", role: "switch", "aria-checked": String(!!c.prive), "aria-label": "Numéro privé : " + (c.nom || numeroLisible(c.numero)) });
+  bouton.addEventListener("click", async () => {
+    bouton.disabled = true; erreur.textContent = "";
+    try {
+      const data = c.prive ? await appel("DELETE", "?numero=" + encodeURIComponent(c.numero)) : await appel("POST", "", { numero: c.numero, nom: c.nom });
+      contacts = data.contacts; dessiner();
+    } catch (e) { bouton.disabled = false; if (e.message !== "clé") erreur.textContent = "Modification non enregistrée (" + e.message + ")."; }
+  });
+  const detail = numeroLisible(c.numero) + (c.messages ? " · " + c.messages + " message" + (c.messages > 1 ? "s" : "") : "");
+  return h("li", { class: c.prive ? "on" : "" },
+    h("span", Object.assign({ class: "avatar", "aria-hidden": "true" }, c.prive ? { html: CADENAS } : { text: initiales(c.nom) || "?" })),
+    h("div", { class: "who" }, h("b", { text: c.nom || "Sans nom" }), h("span", { text: detail })),
+    h("span", { class: "hit" }, bouton));
+}
+
+function dessiner() {
+  const prives = contacts.filter((c) => c.prive);
+  const f = sansAccent(filtre);
+  const garde = (c) => !f || sansAccent(c.nom).includes(f) || String(c.numero).includes(f.replace(/\D/g, "") || "x");
+  const autres = contacts.filter((c) => !c.prive && garde(c));
+  const tuile = (pic, couleur, n, texte) => h("div", { class: "tile" }, h("span", { class: "pic", style: "background:" + couleur, html: pic }), h("div", {}, h("b", { text: String(n) }), h("span", { class: "muted small", text: texte })));
+  const numero = h("input", { type: "tel", name: "numero", required: true, placeholder: "+33 6 12 34 56 78", autocomplete: "off" });
+  const nom = h("input", { type: "text", name: "nom", placeholder: "Facultatif", autocomplete: "off", maxlength: "80" });
+  const form = h("form", { class: "add" }, h("label", { class: "field" }, "Numéro avec l'indicatif", numero), h("label", { class: "field" }, "Nom", nom), h("button", { class: "plain", type: "submit", text: "Ajouter" }));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); erreur.textContent = "";
+    try { const data = await appel("POST", "", { numero: numero.value, nom: nom.value.trim() }); contacts = data.contacts; dessiner(); }
+    catch (err) { if (err.message !== "clé") erreur.textContent = err.message; }
+  });
+  const recherche = h("input", { type: "search", placeholder: "Chercher un nom ou un numéro", "aria-label": "Chercher un contact", value: filtre });
+  const listeAutres = h("ul", { class: "list" }, ...autres.map(ligne));
+  recherche.addEventListener("input", () => {
+    filtre = recherche.value;
+    const g = sansAccent(filtre);
+    const visibles = contacts.filter((c) => !c.prive && (!g || sansAccent(c.nom).includes(g) || String(c.numero).includes(g.replace(/\D/g, "") || "x")));
+    listeAutres.replaceChildren(...visibles.map(ligne));
+    vide.hidden = visibles.length > 0;
+  });
+  const vide = h("p", { class: "muted small", text: "Aucun contact ne correspond.", hidden: autres.length > 0 });
+  app.replaceChildren(
+    h("div", { class: "tiles" }, tuile(CADENAS, "var(--good)", prives.length, "numéros privés"), tuile(BULLE, "var(--tint)", contacts.length - prives.length, "contacts suivis par le robot")),
+    h("div", { class: "card" }, h("h2", { text: "Privés" }),
+      prives.length ? h("ul", { class: "list" }, ...prives.map(ligne)) : h("p", { class: "muted", text: "Aucun numéro privé pour l'instant. Activez l'interrupteur d'un contact ci-dessous." })),
+    h("div", { class: "card" }, h("h2", { text: "Ajouter un numéro" }), h("p", { class: "muted small", text: "Pour une personne qui n'a pas encore écrit." }), form),
+    h("div", { class: "card" }, h("h2", { text: "Contacts du robot" }), recherche, listeAutres, vide));
+}
+
+function gate(message) {
+  document.getElementById("logout").hidden = true;
+  const input = h("input", { type: "password", name: "key", autocomplete: "current-password", required: true, "aria-label": "Clé d'accès" });
+  const form = h("form", { class: "gate" }, input, h("button", { class: "plain", type: "submit", text: "Ouvrir" }));
+  form.addEventListener("submit", (e) => { e.preventDefault(); memoryKey = input.value.trim(); store.set(memoryKey); load(); });
+  app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Accès réservé" }), h("p", { class: "muted", text: message || "Saisissez la clé d'accès pour gérer les numéros privés." }), form));
+  input.focus();
+}
+
+let faux = null;
+function demo(methode, suffixe, corps) {
+  faux = faux || [["33612345601", "Awa Koné", 41, 1], ["33612345602", "Tonton Marc", 19, 1], ["33612345603", "Boutique Soleil", 35, 0], ["22507000004", "Junior Expéditions", 6, 0], ["33612345605", "", 2, 0], ["33612345606", "Élodie Martin", 5, 0]].map(([numero, nom, messages, prive]) => ({ numero, nom, messages, prive }));
+  if (methode === "POST") { const n = String(corps.numero).replace(/\D/g, ""); const c = faux.find((x) => x.numero === n); if (c) c.prive = 1; else faux.push({ numero: n, nom: corps.nom || "", messages: 0, prive: 1 }); }
+  if (methode === "DELETE") { const n = new URLSearchParams(suffixe.slice(1)).get("numero"); const c = faux.find((x) => x.numero === n); if (c) c.prive = 0; }
+  return { contacts: faux.slice().sort((a, b) => b.prive - a.prive || b.messages - a.messages) };
+}
+
+async function load() {
+  erreur.textContent = "";
+  if (!DEMO && !memoryKey) return gate();
+  document.getElementById("logout").hidden = DEMO;
+  app.replaceChildren(h("p", { class: "muted", text: "Chargement…" }));
+  try { contacts = (await appel("GET")).contacts || []; dessiner(); }
+  catch (e) { if (e.message !== "clé") app.replaceChildren(h("div", { class: "card" }, h("h2", { text: "Liste indisponible" }), h("p", { class: "muted", text: "Le serveur n'a pas répondu (" + e.message + "). Réessayez dans un instant." }))); }
+}
+document.getElementById("logout").addEventListener("click", () => { memoryKey = ""; store.set(""); gate(); });
+load();
+</script>
+</body>
+</html>
