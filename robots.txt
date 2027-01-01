@@ -1,0 +1,9 @@
+# dmc-technologies.fr
+User-agent: *
+Allow: /
+Disallow: /administration/
+Disallow: /historique/
+Disallow: /metriques/
+Disallow: /prives/
+
+Sitemap: https://dmc-technologies.fr/sitemap.xml

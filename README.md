@@ -19,3 +19,10 @@ Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de build.
 ## Mise en ligne
 
 Settings › Pages › Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+
+## SEO et GEO
+
+- `sitemap.xml` liste les pages publiques, et `robots.txt` exclut les pages privées (administration, historique, métriques, numéros privés).
+- `llms.txt` résume le site pour les moteurs d'IA. Mettez-le à jour quand une page, une solution ou une application est ajoutée.
+- La page d'accueil porte les données structurées JSON-LD (Organization / ProfessionalService, WebSite). Chaque page publique a une adresse canonique et des balises de partage (Open Graph), avec l'image `assets/partage/dmc-technologies-partage.jpg`.
+- Toute nouvelle page publique doit être ajoutée à `sitemap.xml` et à `llms.txt`, et recevoir ses balises canonical et Open Graph.

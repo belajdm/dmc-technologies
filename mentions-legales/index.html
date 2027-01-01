@@ -19,8 +19,22 @@ p{margin:0}
 .doc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .card{background:#f2f6f7;border:1px solid #d3dde0;border-radius:18px;padding:22px}
 </style>
+<link rel="canonical" href="https://dmc-technologies.fr/mentions-legales/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DMC Technologies">
+<meta property="og:title" content="Mentions légales — DMC Technologies">
+<meta property="og:description" content="Mentions légales du site DMC Technologies : éditeur, hébergeur, propriété intellectuelle.">
+<meta property="og:url" content="https://dmc-technologies.fr/mentions-legales/">
+<meta property="og:image" content="https://dmc-technologies.fr/assets/partage/dmc-technologies-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DMC Technologies, votre partenaire numérique en France, en Centrafrique et en Côte d'Ivoire">
+<meta name="twitter:card" content="summary_large_image">
+<style>.evitement{font-family:inherit;font-size:15px;position:absolute;left:12px;top:-60px;z-index:1000;background:#0f232b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.evitement:focus{top:12px}.video-pause{position:absolute;right:16px;bottom:16px;z-index:3;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(15,35,43,.55);color:#fff;display:grid;place-items:center;cursor:pointer}.video-pause:focus-visible{outline:3px solid #0dc9f8;outline-offset:2px}</style>
 </head>
 <body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <div style="font-family: 'Cabin','Segoe UI',system-ui,sans-serif; color: #0b1a20; font-size: 16px; line-height: 1.55">
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.97); border-bottom: 1px solid #d3dde0">
@@ -48,7 +62,7 @@ p{margin:0}
 </div>
 </section>
 
-<main class="doc">
+<main id="contenu" class="doc">
 <p>Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les présentes mentions légales sont portées à la connaissance des utilisateurs du site dmc-technologies.fr.</p>
 
 <h2>1. Éditeur du site</h2>
@@ -117,5 +131,6 @@ Bureau : La Rampe, 22 rue Pierre Grange, 94120 Fontenay-sous-Bois<br>
 </footer>
 </div>
 <script>document.querySelectorAll('video.hero-video').forEach(function(v){var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');function s(){if(m&&m.matches){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}s();if(m&&m.addEventListener)m.addEventListener('change',s);document.addEventListener('visibilitychange',function(){if(!document.hidden)s()});});</script>
+<script>document.querySelectorAll('video.hero-video').forEach(function(v){var p=v.parentElement;if(!p||p.querySelector('.video-pause'))return;if(getComputedStyle(p).position==='static')p.style.position='relative';var b=document.createElement('button');b.type='button';b.className='video-pause';var P='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',L='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';function maj(){var e=v.paused;b.innerHTML=e?L:P;b.setAttribute('aria-label',e?'Relancer la vidéo de fond':'Mettre en pause la vidéo de fond')}b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}});v.addEventListener('play',maj);v.addEventListener('pause',maj);maj();p.appendChild(b)});</script>
 </body>
 </html>
