@@ -42,6 +42,64 @@ p{margin:0}
 <meta property="og:image:alt" content="DMC Technologies, votre partenaire numérique en France, en Centrafrique et en Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <style>.evitement{font-family:inherit;font-size:15px;position:absolute;left:12px;top:-60px;z-index:1000;background:#0f232b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.evitement:focus{top:12px}.video-pause{position:absolute;right:16px;bottom:16px;z-index:3;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(15,35,43,.55);color:#fff;display:grid;place-items:center;cursor:pointer}.video-pause:focus-visible{outline:3px solid #0dc9f8;outline-offset:2px}</style>
+<style>
+.oc{position:relative;height:100svh;min-height:600px;max-height:980px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#12324a 0%,#07141d 60%,#040b11 100%);color:#f1f5f6}
+.oc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.oc canvas:active{cursor:grabbing}
+.oc-voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,11,17,.78) 0%,rgba(4,11,17,.35) 34%,rgba(4,11,17,0) 55%)}
+.oc-etiquettes,.oc-liens{position:absolute;inset:0;pointer-events:none}
+.oc-ile{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(7,20,29,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f1f5f6;font:inherit;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,opacity .4s}
+.oc-ile strong{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.oc-ile strong i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+.oc-ile span{font-size:12px;color:#a7bcc4}
+.oc-ile:hover,.oc-ile:focus-visible{border-color:var(--c);background:rgba(7,20,29,.85);outline:none}
+.oc-ile:focus-visible{box-shadow:0 0 0 3px var(--c)}
+.oc-ile.cache,.oc-lien.cache{opacity:0;pointer-events:none}
+.oc-lien{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(3,30,45,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f1f5f6;text-decoration:none;white-space:nowrap;transition:opacity .5s,border-color .2s,transform .2s}
+.oc-lien:hover,.oc-lien:focus-visible{border-color:#0dc9f8;outline:none;box-shadow:0 0 0 3px rgba(13,201,248,.35)}
+.oc-lien .oc-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.oc-lien b{display:block;font-size:13px;font-weight:700}
+.oc-lien small{display:block;font-size:11px;color:#9fd8ea}
+.oc-lien em{font-style:normal;font-size:12px;font-weight:700;color:#c9a24a;margin-left:4px}
+.oc-panneau{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 24px));top:50%;transform:translateY(-50%);width:min(420px,calc(100% - 48px));text-align:left;display:flex;flex-direction:column;gap:14px;z-index:2}
+.oc-kicker{font-size:12px;font-weight:700;letter-spacing:3px;color:#0dc9f8;margin:0}
+.oc-kicker-or{color:#c9a24a}
+.oc-titre{font-size:clamp(34px,4.2vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.5px;margin:8px 0 0}
+.oc-titre-s{font-size:clamp(28px,3.4vw,42px)}
+.oc-texte{font-size:17px;line-height:1.55;color:#b8cdd4;margin:12px 0 0}
+.oc-astuce{font-size:13px;color:#7f9aa4;margin:18px 0 0}
+.oc-remonter{margin-top:18px;align-self:flex-start;font:inherit;font-weight:700;font-size:15px;padding:12px 20px;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.oc-remonter:hover,.oc-remonter:focus-visible{background:rgba(13,201,248,.2);border-color:#0dc9f8;outline:none}
+.oc-profondeur{position:absolute;right:24px;bottom:22px;margin:0;font-size:12px;letter-spacing:2px;font-weight:700;color:#7fb8c9;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.oc.statique canvas,.oc.statique .oc-etiquettes,.oc.statique .oc-liens,.oc.statique .oc-astuce,.oc.statique .oc-profondeur{display:none}
+.oc.statique{height:auto;min-height:0;padding:120px 0 80px}
+.oc.statique .oc-panneau{position:relative;top:auto;transform:none}
+.oc.statique .oc-voile{display:none}
+.oc-liste{max-width:1240px;margin:0 auto;padding:72px 24px 96px;display:flex;flex-direction:column;gap:14px}
+.oc-liste-titre{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;margin:0 0 18px}
+.oc-grille{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#2a4a56 transparent;align-items:flex-start}.oc-grille>.oc-carte{flex:0 0 min(320px,82vw);scroll-snap-align:start}.oc-plus{align-self:flex-start;font:inherit;font-size:14px;font-weight:700;color:#0dc9f8;background:none;border:1px solid #2a4a56;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}.oc-plus:hover,.oc-plus:focus-visible{border-color:#0dc9f8;outline:none}.oc-defil{display:flex;gap:10px;justify-content:flex-end;margin:-52px 0 8px}.oc-defil button{width:44px;height:44px;border-radius:50%;border:1px solid #2a4a56;background:#0f232b;color:#f1f5f6;font-size:20px;cursor:pointer}.oc-defil button:hover,.oc-defil button:focus-visible{border-color:#0dc9f8;outline:none}.oc-defil button:disabled{opacity:.35;cursor:default}@media (max-width:760px){.oc-defil{display:none}}
+.oc-carte{border:1px solid #1f3b47;border-radius:20px;padding:22px;background:#0f232b;display:flex;flex-direction:column;gap:12px}
+.oc-carte h3{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.oc-carte h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.oc-carte p{margin:0;color:#a7bcc4;font-size:14px;line-height:1.5}
+.oc-carte ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.oc-carte a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#15303b;color:#f1f5f6;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box}
+.oc-carte a:hover,.oc-carte a:focus-visible{background:#1b3d4a;outline:2px solid #0dc9f8;outline-offset:1px}
+.oc-carte a span.n{flex:1}
+.oc-carte a span.c{font-size:12px;font-weight:700;color:#c9a24a}
+@media (max-width:760px){
+.oc{max-height:none}
+.oc-voile{background:linear-gradient(180deg,rgba(4,11,17,0) 45%,rgba(4,11,17,.85) 100%)}
+.oc-panneau{top:auto;bottom:20px;transform:none;left:16px;width:calc(100% - 32px);gap:6px}
+.oc-titre{font-size:26px;margin-top:2px}.oc-titre-s{font-size:24px}.oc-panneau .oc-kicker{font-size:10px;letter-spacing:2px}.oc-remonter{margin-top:8px;padding:10px 16px;min-height:44px}.oc-lien b{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.oc-texte{font-size:15px;margin-top:6px}
+.oc-astuce{display:none}
+.oc-profondeur{top:86px;bottom:auto;right:16px}
+.oc-ile{padding:6px 10px}.oc-ile strong{font-size:13px}.oc-ile span{display:none}
+.oc-lien{padding:6px 10px 6px 6px;gap:6px}.oc-lien .oc-ico{width:28px;height:28px}.oc-lien small,.oc-lien em{display:none}.oc-lien b{font-size:12px}
+.oc.plonge .oc-texte{display:none}
+}
+</style>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -66,57 +124,35 @@ p{margin:0}
 </header>
 <main id="contenu">
 
-<section aria-label="Écosystème digital" style="position: relative; overflow: hidden; isolation: isolate; background: #0f232b; color: #f1f5f6">
-<video class="hero-video" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="../assets/video/dmc-hero.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2"><source src="../assets/video/dmc-hero.mp4" type="video/mp4"></video>
-<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(15,35,43,.88), rgba(15,35,43,.72)), linear-gradient(0deg, rgba(15,35,43,.5), transparent 45%)"></div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 72px">
-<div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #c9a24a; animation: fadeUp .9s ease both">DMC TECHNOLOGIES · COMMUNAUTÉS &amp; RÉSEAUX</p>
-<h1 style="font-size: clamp(38px, 5vw, 68px); line-height: 1.05; font-weight: 800; letter-spacing: -1px; animation: fadeUp .9s .25s ease both">Écosystème digital</h1>
-<p style="font-size: 19px; color: #a7bcc4; max-width: 640px; animation: fadeUp .9s .5s ease both">Cinq pôles reliés entre eux : des territoires, des communautés et des services qui échangent chaque jour. Cliquez sur un pôle pour découvrir ses canaux.</p>
+<section id="ocean" class="oc" aria-label="Nos communautés : l'océan cosmique">
+<canvas id="oc-canvas" aria-hidden="true"></canvas>
+<div class="oc-voile" aria-hidden="true"></div>
+<div id="oc-etiquettes" class="oc-etiquettes"></div>
+<div id="oc-liens" class="oc-liens" aria-live="polite"></div>
+<div id="oc-panneau" class="oc-panneau" role="region" aria-live="polite">
+<div id="oc-intro">
+<p class="oc-kicker">DMC TECHNOLOGIES · COMMUNAUTÉS &amp; RÉSEAUX</p>
+<h1 class="oc-titre">Nos communautés relient deux mondes</h1>
+<p class="oc-texte">Cinq îles, un même océan. Touchez une île pour plonger sous la surface et découvrir ses groupes WhatsApp et ses réseaux.</p>
+<p class="oc-astuce"><span aria-hidden="true">◌</span> Faites glisser pour tourner autour de l'archipel</p>
+</div>
+<div id="oc-detail" hidden>
+<p class="oc-kicker" id="oc-tag"></p>
+<h2 class="oc-titre oc-titre-s" id="oc-nom"></h2>
+<p class="oc-texte" id="oc-desc"></p>
+<button type="button" id="oc-remonter" class="oc-remonter">↑ Remonter à la surface</button>
 </div>
 </div>
+<p id="oc-profondeur" class="oc-profondeur" aria-hidden="true">Surface</p>
 </section>
 
-<section id="reseau" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<div class="net" style="flex: 999 1 620px; min-width: 0; position: relative; aspect-ratio: 1000 / 640; border-radius: 24px; background: #0f232b; border: 1px solid #1f3b47; overflow: hidden">
-<svg aria-hidden="true" viewBox="0 0 1000 640" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
-<g fill="none" stroke="#c9a24a" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 6" vector-effect="non-scaling-stroke">
-<path d="M500 77 L840 243 L740 550 L260 550 L160 243 Z" vector-effect="non-scaling-stroke"></path>
-</g>
-<path d="M500 320 L500 77" pathLength="1" fill="none" id="ln0" stroke="#0a9ff1" stroke-width="1.2" vector-effect="non-scaling-stroke" style="stroke-dasharray: 1; animation: draw 1.2s .9s ease both"></path>
-<path d="M500 320 L840 243" pathLength="1" fill="none" id="ln1" stroke="#0a9ff1" stroke-width="1.2" vector-effect="non-scaling-stroke" style="stroke-dasharray: 1; animation: draw 1.2s 1.05s ease both"></path>
-<path d="M500 320 L740 550" pathLength="1" fill="none" id="ln2" stroke="#0a9ff1" stroke-width="1.2" vector-effect="non-scaling-stroke" style="stroke-dasharray: 1; animation: draw 1.2s 1.2s ease both"></path>
-<path d="M500 320 L260 550" pathLength="1" fill="none" id="ln3" stroke="#0a9ff1" stroke-width="1.2" vector-effect="non-scaling-stroke" style="stroke-dasharray: 1; animation: draw 1.2s 1.35s ease both"></path>
-<path d="M500 320 L160 243" pathLength="1" fill="none" id="ln4" stroke="#0a9ff1" stroke-width="1.2" vector-effect="non-scaling-stroke" style="stroke-dasharray: 1; animation: draw 1.2s 1.5s ease both"></path>
-<g fill="#c9a24a">
-<circle r="3.5"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" path="M500 320 L500 77"></animateMotion></circle>
-<circle r="3.5" fill="#0dc9f8"><animateMotion dur="6s" begin="3.5s" repeatCount="indefinite" path="M500 77 L500 320"></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="6s" begin="2.4s" repeatCount="indefinite" path="M500 320 L840 243"></animateMotion></circle>
-<circle r="3.5" fill="#0dc9f8"><animateMotion dur="7s" begin="4s" repeatCount="indefinite" path="M840 243 L500 320"></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="5.5s" begin="2.8s" repeatCount="indefinite" path="M500 320 L740 550"></animateMotion></circle>
-<circle r="3.5" fill="#0dc9f8"><animateMotion dur="6.5s" begin="4.4s" repeatCount="indefinite" path="M740 550 L500 320"></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="5.5s" begin="3.2s" repeatCount="indefinite" path="M500 320 L260 550"></animateMotion></circle>
-<circle r="3.5" fill="#0dc9f8"><animateMotion dur="6.5s" begin="4.8s" repeatCount="indefinite" path="M260 550 L500 320"></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="5s" begin="3.6s" repeatCount="indefinite" path="M500 320 L160 243"></animateMotion></circle>
-<circle r="3.5" fill="#0dc9f8"><animateMotion dur="7s" begin="5.2s" repeatCount="indefinite" path="M160 243 L500 320"></animateMotion></circle>
-<circle r="2.5" fill="#c9a24a" fill-opacity="0.7"><animateMotion dur="14s" begin="2s" repeatCount="indefinite" path="M500 77 L840 243 L740 550 L260 550 L160 243 Z"></animateMotion></circle>
-</g>
-</svg>
-
-<button type="button" class="hub" id="hub" aria-label="DMC Technologies, vue d'ensemble" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 148px; height: 148px; border-radius: 999px; border: 1.5px solid #c9a24a; background: #0f232b; color: #f1f5f6; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0; font: inherit; animation: fadeIn 1s .6s ease both">
-<span aria-hidden="true" style="position: absolute; inset: -10px; border-radius: 999px; border: 1px solid #c9a24a; animation: halo 4s ease-in-out infinite"></span>
-<span style="font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 1px">DMC</span>
-<span class="hub-sub" style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #c9a24a">TECHNOLOGIES</span>
-</button>
-
-<div id="poles"></div>
-</div>
-
-<aside id="panel" aria-live="polite" style="flex: 1 1 340px; min-width: 0; background: #0f232b; border: 1px solid #1f3b47; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px"></aside>
-</div>
+<section id="reseau" class="oc-liste" aria-labelledby="oc-liste-titre">
+<p class="oc-kicker oc-kicker-or">TOUS NOS CANAUX</p>
+<h2 id="oc-liste-titre" class="oc-liste-titre">Rejoignez la communauté qui vous ressemble</h2>
+<div class="oc-defil"><button type="button" id="oc-prec" aria-label="Communautés précédentes">‹</button><button type="button" id="oc-suiv" aria-label="Communautés suivantes">›</button></div>
+<div id="oc-grille" class="oc-grille" tabindex="0" aria-label="Communautés, défilement horizontal"></div>
 </section>
+
 
 <section id="en-images" aria-label="En images" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
@@ -167,9 +203,10 @@ p{margin:0}
 <script>(function(){var mq=window.matchMedia('(max-width:760px)');document.querySelectorAll('.fold').forEach(function(f){var t=f.querySelector('.fold-trigger');if(!t)return;function upd(){if(mq.matches){if(t.tagName!=='BUTTON'){t.setAttribute('role','button');t.tabIndex=0}t.setAttribute('aria-expanded',f.classList.contains('open')?'true':'false')}else if(t.tagName!=='BUTTON'){t.removeAttribute('role');t.removeAttribute('tabindex');t.removeAttribute('aria-expanded')}}function tog(){if(!mq.matches)return;f.classList.toggle('open');upd()}t.addEventListener('click',tog);t.addEventListener('keydown',function(e){if(t.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog()}});upd();if(mq.addEventListener)mq.addEventListener('change',upd);});})();</script>
 <script>document.querySelectorAll('.flip').forEach(function(c){function t(){c.classList.toggle('on')}c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});c.addEventListener('mouseleave',function(){c.classList.remove('on')})});</script>
 <script>document.querySelectorAll('.nav-mob a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});</script>
+<script>document.querySelectorAll('video.hero-video').forEach(function(v){var p=v.parentElement;if(!p||p.querySelector('.video-pause'))return;if(getComputedStyle(p).position==='static')p.style.position='relative';var b=document.createElement('button');b.type='button';b.className='video-pause';var P='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',L='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';function maj(){var e=v.paused;b.innerHTML=e?L:P;b.setAttribute('aria-label',e?'Relancer la vidéo de fond':'Mettre en pause la vidéo de fond')}b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}});v.addEventListener('play',maj);v.addEventListener('pause',maj);maj();p.appendChild(b)});</script>
 <script>
-(function(){
-var data = [
+window.DMC_ICONS = {"wa": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3cd07a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l1.3-3.9A8 8 0 1 1 8 19z\"></path><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z\"></path></svg>", "tt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f1f5f6\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5\"></path><path d=\"M14 3c.5 2.6 2.3 4.3 5 4.5\"></path></svg>", "ig": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M17 7h.01\"></path></svg>", "fb": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0dc9f8\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 21v-8h3l.5-3.5h-3.5V7.8c0-1 .4-1.8 1.8-1.8H18V3.2A20 20 0 0 0 15.6 3c-2.6 0-4.1 1.6-4.1 4.4v2.1H8.5V13h3v8\"></path></svg>", "li": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0dc9f8\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"></rect><path d=\"M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16\"></path></svg>", "yt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff7a7a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"4\"></rect><path d=\"M10 9.5v5l4.5-2.5z\"></path></svg>", "web": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z\"></path></svg>", "pod": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3cd07a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"></rect><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"></path></svg>", "th": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f1f5f6\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9\"></path></svg>"};
+window.DMC_COMMUNAUTES = [
       { id: 'dms', name: 'DM Services', short: 'Canaux officiels DMC', x: 50, y: 12, dot: '#c9a24a', tag: 'SERVICES & CANAUX OFFICIELS',
         desc: 'Les réseaux officiels de DMC Technologies : actualités, conseils, formations et coulisses de nos projets.',
         channels: [
@@ -212,39 +249,7 @@ var data = [
           { k: 'ig', label: 'Instagram', note: '@ladiasporacentrafricaine', href: 'https://www.instagram.com/ladiasporacentrafricaine', cta: 'Suivre' }
         ] }
     ];
-var icons = {"wa": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3cd07a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l1.3-3.9A8 8 0 1 1 8 19z\"></path><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z\"></path></svg>", "tt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f1f5f6\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5\"></path><path d=\"M14 3c.5 2.6 2.3 4.3 5 4.5\"></path></svg>", "ig": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M17 7h.01\"></path></svg>", "fb": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0dc9f8\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 21v-8h3l.5-3.5h-3.5V7.8c0-1 .4-1.8 1.8-1.8H18V3.2A20 20 0 0 0 15.6 3c-2.6 0-4.1 1.6-4.1 4.4v2.1H8.5V13h3v8\"></path></svg>", "li": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0dc9f8\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"></rect><path d=\"M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16\"></path></svg>", "yt": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ff7a7a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"4\"></rect><path d=\"M10 9.5v5l4.5-2.5z\"></path></svg>", "web": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z\"></path></svg>", "pod": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3cd07a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"></rect><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"></path></svg>", "th": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f1f5f6\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9\"></path></svg>"};
-var overview = "<p style=\"font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #c9a24a\">VUE D'ENSEMBLE</p>\n<h2 style=\"font-size: 30px; line-height: 1.1; font-weight: 800\">Un réseau, cinq pôles</h2>\n<p style=\"color: #a7bcc4\">Trois territoires, un centre associatif et nos services : chaque pôle anime ses propres communautés, toutes reliées à DMC Technologies.</p>\n<p style=\"color: #a7bcc4\">Choisissez un pôle sur le schéma pour voir ses groupes WhatsApp et ses réseaux sociaux.</p>\n<div style=\"display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px\">\n<a href=\"https://www.linkedin.com/company/dmc-technologies-paris\" target=\"_blank\" rel=\"noopener\" style=\"padding: 10px 16px; border-radius: 999px; border: 1px solid #2a4a56; color: #f1f5f6; text-decoration: none; font-size: 14px; font-weight: 600\">LinkedIn</a>\n<a href=\"https://www.instagram.com/dmc_technologies/\" target=\"_blank\" rel=\"noopener\" style=\"padding: 10px 16px; border-radius: 999px; border: 1px solid #2a4a56; color: #f1f5f6; text-decoration: none; font-size: 14px; font-weight: 600\">Instagram</a>\n<a href=\"https://www.threads.com/@dmc_technologies\" target=\"_blank\" rel=\"noopener\" style=\"padding: 10px 16px; border-radius: 999px; border: 1px solid #2a4a56; color: #f1f5f6; text-decoration: none; font-size: 14px; font-weight: 600\">Threads</a>\n<a href=\"https://www.tiktok.com/@dm.consulting\" target=\"_blank\" rel=\"noopener\" style=\"padding: 10px 16px; border-radius: 999px; border: 1px solid #2a4a56; color: #f1f5f6; text-decoration: none; font-size: 14px; font-weight: 600\">TikTok</a>\n<a href=\"https://www.facebook.com/share/1FrbjDMsUM/\" target=\"_blank\" rel=\"noopener\" style=\"padding: 10px 16px; border-radius: 999px; border: 1px solid #2a4a56; color: #f1f5f6; text-decoration: none; font-size: 14px; font-weight: 600\">Facebook</a>\n</div>";
-var poles = document.getElementById('poles'), panel = document.getElementById('panel'), sel = null;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function render(){
-  poles.innerHTML = '';
-  data.forEach(function(p,i){
-    var on = p.id === sel;
-    var b = document.createElement('button');
-    b.type='button'; b.className='pole'; b.setAttribute('aria-pressed', on?'true':'false');
-    b.style.cssText = 'position:absolute;left:'+p.x+'%;top:'+p.y+'%;transform:translate(-50%,-50%);width:188px;box-sizing:border-box;padding:14px 16px;border-radius:16px;text-align:left;cursor:pointer;font:inherit;color:#f1f5f6;display:flex;flex-direction:column;gap:4px;min-height:44px;border:1.5px solid '+(on?'#c9a24a':'#2a4a56')+';background-color:'+(on?'#1d3e4b':'#18343f')+';animation:popIn .8s '+(first?(1+i*0.18).toFixed(2):'0')+'s ease both';
-    b.innerHTML = '<span style="display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:99px;background:'+p.dot+';flex:none"></span><span style="font-family:Plus Jakarta Sans,sans-serif;font-weight:700;font-size:15px;line-height:1.2">'+esc(p.name)+'</span></span><span class="pole-sub" style="font-size:12px;color:#a7bcc4;line-height:1.35">'+esc(p.short)+'</span>';
-    b.addEventListener('click', function(){ sel = on ? null : p.id; render(); });
-    poles.appendChild(b);
-    var ln = document.getElementById('ln'+i);
-    ln.setAttribute('stroke', on?'#c9a24a':'#0a9ff1'); ln.setAttribute('stroke-width', on?'2.2':'1.2');
-  });
-  first = false;
-  var p = data.filter(function(d){return d.id===sel;})[0];
-  if(!p){ panel.innerHTML = overview; return; }
-  var h = '<p style="font-size:12px;font-weight:700;letter-spacing:3px;color:#c9a24a">'+esc(p.tag)+'</p><h2 style="font-size:30px;line-height:1.1;font-weight:800">'+esc(p.name)+'</h2><p style="color:#a7bcc4">'+esc(p.desc)+'</p><div style="display:flex;flex-direction:column;gap:10px">';
-  p.channels.forEach(function(c){
-    h += '<a class="chan" href="'+esc(c.href)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:#18343f;color:#f1f5f6;text-decoration:none;min-height:44px;box-sizing:border-box"><span aria-hidden="true" style="width:36px;height:36px;border-radius:10px;background:#0f232b;display:flex;align-items:center;justify-content:center;flex:none">'+icons[c.k]+'</span><span style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-weight:700">'+esc(c.label)+'</span><span style="font-size:13px;color:#a7bcc4">'+esc(c.note)+'</span></span><span style="font-size:13px;font-weight:700;color:#c9a24a">'+esc(c.cta)+'</span></a>';
-  });
-  panel.innerHTML = h + '</div>';
-}
-var first = true;
-var hs=(location.hash||'').slice(1); if(hs==='centrafrique') hs='rca';
-if(data.some(function(d){return d.id===hs;})){ sel=hs; window.addEventListener('load',function(){ var r=document.getElementById('panel')||document.getElementById('reseau'); setTimeout(function(){ (window.innerWidth<900?r:document.getElementById('reseau')).scrollIntoView({block:'start'}); },550); }); }
-document.getElementById('hub').addEventListener('click', function(){ sel = null; render(); });
-render();
-})();
 </script>
-<script>document.querySelectorAll('video.hero-video').forEach(function(v){var p=v.parentElement;if(!p||p.querySelector('.video-pause'))return;if(getComputedStyle(p).position==='static')p.style.position='relative';var b=document.createElement('button');b.type='button';b.className='video-pause';var P='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',L='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';function maj(){var e=v.paused;b.innerHTML=e?L:P;b.setAttribute('aria-label',e?'Relancer la vidéo de fond':'Mettre en pause la vidéo de fond')}b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}});v.addEventListener('play',maj);v.addEventListener('pause',maj);maj();p.appendChild(b)});</script>
+<script type="module" src="ocean.js"></script>
 </body>
 </html>

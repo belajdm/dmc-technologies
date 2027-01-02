@@ -39,6 +39,48 @@ details[open] summary::after{content:"–"}
 <meta property="og:image:alt" content="DMC Technologies, votre partenaire numérique en France, en Centrafrique et en Côte d'Ivoire">
 <meta name="twitter:card" content="summary_large_image">
 <style>.evitement{font-family:inherit;font-size:15px;position:absolute;left:12px;top:-60px;z-index:1000;background:#0f232b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.evitement:focus{top:12px}.video-pause{position:absolute;right:16px;bottom:16px;z-index:3;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(15,35,43,.55);color:#fff;display:grid;place-items:center;cursor:pointer}.video-pause:focus-visible{outline:3px solid #0dc9f8;outline-offset:2px}</style>
+<style>
+.cm{position:relative;height:100svh;min-height:600px;max-height:960px;overflow:hidden;isolation:isolate;background:#061218;color:#f1f5f6}
+.cm canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.cm-voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,18,24,.9) 0%,rgba(6,18,24,.55) 30%,rgba(6,18,24,0) 52%)}
+.cm-etiquettes{position:absolute;inset:0;pointer-events:none}
+.cm-puce{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--c);background:rgba(6,18,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f1f5f6;font:inherit;cursor:pointer;white-space:nowrap;transition:opacity .3s,border-color .2s,background .2s}
+.cm-puce strong{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.cm-puce strong i{width:8px;height:8px;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.cm-puce span{font-size:11px;letter-spacing:1.5px;color:#9fb7bf}
+.cm-puce.libre{border-style:dashed;border-left-style:solid;opacity:.75}
+.cm-puce:hover,.cm-puce:focus-visible{border-color:var(--c);background:rgba(6,18,24,.92);outline:none}
+.cm-puce:focus-visible{box-shadow:0 0 0 3px var(--c)}
+.cm-puce.attenue{opacity:.35}
+.cm-panneau{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 24px));top:50%;transform:translateY(-50%);width:min(420px,calc(100% - 48px));display:flex;flex-direction:column;gap:14px;z-index:2;text-align:left}
+.cm-kicker{font-size:12px;font-weight:700;letter-spacing:3px;color:#0dc9f8;margin:0}
+.cm-titre{font-size:clamp(32px,4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.5px;margin:8px 0 0}
+.cm-titre-s{font-size:clamp(28px,3.2vw,40px)}
+.cm-texte{font-size:17px;line-height:1.55;color:#b8cdd4;margin:12px 0 0}
+.cm-astuce{font-size:13px;color:#7f9aa4;margin:18px 0 0}
+.cm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cm-btn{display:inline-flex;align-items:center;min-height:46px;padding:12px 20px;border-radius:14px;background:#0dc9f8;color:#061218;font-weight:800;text-decoration:none;font-size:15px}
+.cm-btn:hover,.cm-btn:focus-visible{background:#5fdcfb;outline:none}
+.cm-btn-2{background:transparent;color:#f1f5f6;border:1px solid rgba(255,255,255,.3)}
+.cm-btn-2:hover,.cm-btn-2:focus-visible{background:rgba(255,255,255,.08);border-color:#0dc9f8}
+.cm-retour{margin-top:12px;align-self:flex-start;font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:#9fd8ea;padding:10px 0;min-height:44px;cursor:pointer}
+.cm-retour:hover,.cm-retour:focus-visible{color:#fff;outline:none;text-decoration:underline}
+.cm.statique canvas,.cm.statique .cm-etiquettes,.cm.statique .cm-astuce{display:none}
+.cm.statique{height:auto;min-height:0;padding:110px 0 70px;background:radial-gradient(ellipse at 70% 40%,#0f3038,#061218)}
+.cm.statique .cm-panneau{position:relative;top:auto;transform:none}
+.cm.statique .cm-voile{display:none}
+@media (max-width:760px){
+.cm{max-height:none}
+.cm-voile{background:linear-gradient(180deg,rgba(6,18,24,0) 50%,rgba(6,18,24,.92) 100%)}
+.cm-panneau{top:auto;bottom:18px;transform:none;left:16px;width:calc(100% - 32px);gap:4px}
+.cm-titre{font-size:25px}.cm-titre-s{font-size:23px}
+.cm-texte{font-size:14px;margin-top:6px}
+.cm-kicker{font-size:10px;letter-spacing:2px}
+.cm-astuce{display:none}
+.cm-actions{margin-top:10px}.cm-btn{min-height:44px;padding:10px 16px}
+.cm-puce{padding:5px 9px}.cm-puce strong{font-size:12px}.cm-puce span{display:none}
+}
+</style>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -63,15 +105,27 @@ details[open] summary::after{content:"–"}
 </header>
 <main id="contenu">
 
-<section id="top" style="position: relative; overflow: hidden; isolation: isolate; background: #0f232b; color: #f1f5f6">
-<video class="hero-video" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="../assets/video/dmc-hero.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2"><source src="../assets/video/dmc-hero.mp4" type="video/mp4"></video>
-<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(15,35,43,.88), rgba(15,35,43,.72)), linear-gradient(0deg, rgba(15,35,43,.5), transparent 45%)"></div>
-<div style="max-width: 900px; margin: 0 auto; padding: 88px 24px 64px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #0dc9f8">APPLICATIONS</p>
-<h1 style="font-size: clamp(36px, 5vw, 60px); line-height: 1.05; font-weight: 800">Nos applications</h1>
-<p style="font-size: 19px; color: #a7bcc4; max-width: 640px">Des outils simples, conçus par DMC Technologies, à utiliser directement depuis votre téléphone ou votre ordinateur, sans rien installer.</p>
+<section id="carte" class="cm" aria-label="Nos applications sur la carte mère DMC">
+<canvas id="cm-canvas" aria-hidden="true"></canvas>
+<div class="cm-voile" aria-hidden="true"></div>
+<div id="cm-etiquettes" class="cm-etiquettes"></div>
+<div class="cm-panneau" role="region" aria-live="polite">
+<div id="cm-intro">
+<p class="cm-kicker">APPLICATIONS</p>
+<h1 class="cm-titre">Nos applications, propulsées par le cœur DMC</h1>
+<p class="cm-texte">Chaque application est un composant de notre carte mère. Touchez une puce pour voir ce qu'elle fait et l'ouvrir : rien à installer, depuis votre téléphone ou votre ordinateur.</p>
+<p class="cm-astuce"><span aria-hidden="true">◌</span> Faites glisser pour incliner la carte</p>
+</div>
+<div id="cm-detail" hidden>
+<p class="cm-kicker" id="cm-type"></p>
+<h2 class="cm-titre cm-titre-s" id="cm-nom"></h2>
+<p class="cm-texte" id="cm-texte"></p>
+<div class="cm-actions" id="cm-actions"></div>
+<button type="button" id="cm-retour" class="cm-retour">← Revenir à la carte</button>
+</div>
 </div>
 </section>
+
 
 <section style="background: #ffffff">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 28px">
@@ -206,5 +260,6 @@ session.mount('#onramp-element');zone.scrollIntoView({behavior:'smooth',block:'s
 <script>document.querySelectorAll('.flip').forEach(function(c){function t(){c.classList.toggle('on')}c.addEventListener('click',t);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});c.addEventListener('mouseleave',function(){c.classList.remove('on')})});</script>
 <script>document.querySelectorAll('.nav-mob a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});</script>
 <script>document.querySelectorAll('video.hero-video').forEach(function(v){var p=v.parentElement;if(!p||p.querySelector('.video-pause'))return;if(getComputedStyle(p).position==='static')p.style.position='relative';var b=document.createElement('button');b.type='button';b.className='video-pause';var P='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',L='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';function maj(){var e=v.paused;b.innerHTML=e?L:P;b.setAttribute('aria-label',e?'Relancer la vidéo de fond':'Mettre en pause la vidéo de fond')}b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{v.pause()}});v.addEventListener('play',maj);v.addEventListener('pause',maj);maj();p.appendChild(b)});</script>
+<script type="module" src="carte.js"></script>
 </body>
 </html>

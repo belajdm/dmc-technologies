@@ -1,4 +1,4 @@
-import * as THREE from '../../assets/vendor/three/three.module.min.js';
+import * as THREE from '../assets/vendor/three/three.module.min.js';
 
 // Applications posées sur la carte mère. x, z en unités de carte (carte : 26 × 16).
 const APPS = [

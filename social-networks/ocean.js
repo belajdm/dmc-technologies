@@ -1,4 +1,4 @@
-import * as THREE from '../../assets/vendor/three/three.module.min.js';
+import * as THREE from '../assets/vendor/three/three.module.min.js';
 
 const data = window.DMC_COMMUNAUTES, icons = window.DMC_ICONS;
 const section = document.getElementById('ocean');
