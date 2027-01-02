@@ -11,9 +11,27 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 // ---------- Liste accessible (toujours présente : SEO, lecteurs d'écran, secours) ----------
 document.getElementById('oc-grille').innerHTML = data.map(p =>
-  `<article class="oc-carte"><h3><i style="background:${p.dot};box-shadow:0 0 10px ${p.dot}"></i>${esc(p.name)}</h3><p>${esc(p.desc)}</p><ul>` +
-  p.channels.map(c => `<li><a href="${esc(c.href)}" target="_blank" rel="noopener">${icons[c.k] || ''}<span class="n">${esc(c.label)}</span><span class="c">${esc(c.cta)}</span></a></li>`).join('') +
-  `</ul></article>`).join('');
+  `<article class="oc-carte"><h3><i style="background:${p.dot};box-shadow:0 0 10px ${p.dot}"></i>${esc(p.name)}</h3><p>${esc(p.desc)}</p><ul id="oc-ul-${p.id}">` +
+  p.channels.map((c, k) => `<li${k >= 5 ? ' class="oc-en-plus" hidden' : ''}><a href="${esc(c.href)}" target="_blank" rel="noopener">${icons[c.k] || ''}<span class="n">${esc(c.label)}</span><span class="c">${esc(c.cta)}</span></a></li>`).join('') +
+  `</ul>` + (p.channels.length > 5 ? `<button type="button" class="oc-plus" aria-expanded="false" aria-controls="oc-ul-${p.id}" data-n="${p.channels.length - 5}">Afficher ${p.channels.length - 5} de plus</button>` : '') +
+  `</article>`).join('');
+document.querySelectorAll('.oc-plus').forEach(b => b.addEventListener('click', () => {
+  const ouvert = b.getAttribute('aria-expanded') === 'true', ul = document.getElementById(b.getAttribute('aria-controls'));
+  ul.querySelectorAll('.oc-en-plus').forEach(li => { li.hidden = ouvert; });
+  b.setAttribute('aria-expanded', String(!ouvert));
+  b.textContent = ouvert ? `Afficher ${b.dataset.n} de plus` : 'Afficher moins';
+  if (!ouvert) { const a = ul.querySelectorAll('.oc-en-plus a')[0]; if (a) a.focus(); }
+}));
+
+
+{
+  const g = document.getElementById('oc-grille'), pr = document.getElementById('oc-prec'), sv = document.getElementById('oc-suiv');
+  const maj = () => { pr.disabled = g.scrollLeft < 8; sv.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; };
+  const pas = () => (g.firstElementChild ? g.firstElementChild.offsetWidth + 20 : 340);
+  pr.addEventListener('click', () => g.scrollBy({ left: -pas(), behavior: 'smooth' }));
+  sv.addEventListener('click', () => g.scrollBy({ left: pas(), behavior: 'smooth' }));
+  g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
+}
 
 const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl = null;

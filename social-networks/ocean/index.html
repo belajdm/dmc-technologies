@@ -78,7 +78,7 @@ p{margin:0}
 .oc.statique .oc-voile{display:none}
 .oc-liste{max-width:1240px;margin:0 auto;padding:72px 24px 96px;display:flex;flex-direction:column;gap:14px}
 .oc-liste-titre{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;margin:0 0 18px}
-.oc-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.oc-grille{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#2a4a56 transparent;align-items:flex-start}.oc-grille>.oc-carte{flex:0 0 min(320px,82vw);scroll-snap-align:start}.oc-plus{align-self:flex-start;font:inherit;font-size:14px;font-weight:700;color:#0dc9f8;background:none;border:1px solid #2a4a56;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}.oc-plus:hover,.oc-plus:focus-visible{border-color:#0dc9f8;outline:none}.oc-defil{display:flex;gap:10px;justify-content:flex-end;margin:-52px 0 8px}.oc-defil button{width:44px;height:44px;border-radius:50%;border:1px solid #2a4a56;background:#0f232b;color:#f1f5f6;font-size:20px;cursor:pointer}.oc-defil button:hover,.oc-defil button:focus-visible{border-color:#0dc9f8;outline:none}.oc-defil button:disabled{opacity:.35;cursor:default}@media (max-width:760px){.oc-defil{display:none}}
 .oc-carte{border:1px solid #1f3b47;border-radius:20px;padding:22px;background:#0f232b;display:flex;flex-direction:column;gap:12px}
 .oc-carte h3{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
 .oc-carte h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -150,7 +150,8 @@ p{margin:0}
 <section id="reseau" class="oc-liste" aria-labelledby="oc-liste-titre">
 <p class="oc-kicker oc-kicker-or">TOUS NOS CANAUX</p>
 <h2 id="oc-liste-titre" class="oc-liste-titre">Rejoignez la communauté qui vous ressemble</h2>
-<div id="oc-grille" class="oc-grille"></div>
+<div class="oc-defil"><button type="button" id="oc-prec" aria-label="Communautés précédentes">‹</button><button type="button" id="oc-suiv" aria-label="Communautés suivantes">›</button></div>
+<div id="oc-grille" class="oc-grille" tabindex="0" aria-label="Communautés, défilement horizontal"></div>
 </section>
 
 
